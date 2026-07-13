@@ -12,5 +12,8 @@ load it. Otherwise the artifact is marked `failed`; all diagnostics remain avail
 but normal scoring raises an error instead of silently operationalizing an unsupported
 model.
 
-The scorer reports relative utility, odds against the frozen reference, percentile,
-uncertainty, feature contributions, nearest comparables, and support warnings.
+The scorer reports covariate-driven relative utility and odds against the median
+profile, percentile, a calibrated probability against the frozen observed-neighborhood
+universe under equal static exposure, coefficient uncertainty, feature contributions,
+nearest comparables, and support warnings. The calibrated probability is not labeled
+or interpreted as a sales forecast.

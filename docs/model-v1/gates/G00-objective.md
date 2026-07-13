@@ -7,7 +7,9 @@ potential social-housing neighborhood relative to observed neighborhoods?”
 
 The estimand is a relative portable utility index. It is neither a causal preference
 parameter nor a sales forecast. The choice occasion remains an observed purchase;
-the deployment evaluation unit is a newly launched development.
+the deployment evaluation unit is a fixed-horizon episode beginning with a
+neighborhood's first observed purchase. That date is an entry proxy, not a known
+construction or formal launch date.
 
 ## Evidence
 

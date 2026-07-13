@@ -32,9 +32,9 @@ def _(mo):
     A unified, gated discrete-choice analysis for evaluating the **portable site utility**
     of potential social-housing neighborhood developments in Mexicali.
 
-    This notebook is the executable analysis and audit trail. It selects one specification,
-    checks it against a supply-only benchmark, refits it with Biogeme, and enables scoring
-    only if every required gate passes.
+    This notebook is the executable analysis and audit trail. It selects one covariate
+    specification, checks it against a calibrated no-covariate entrant benchmark, refits it
+    with Biogeme, and enables scoring only if every required gate passes.
     """)
     return
 
@@ -48,11 +48,15 @@ def _(mo):
     > site relative to neighborhoods observed in the historical social-housing purchase
     > environment?
 
+    The primary output is a covariate-driven relative utility index. A secondary,
+    standardized probability inserts the candidate into the frozen observed-neighborhood
+    reference universe under equal static exposure. Neither output is expected sales,
+    market share, absorption, price, or welfare.
+
     The model does **not** recover a causal household preference function. The data contain
     neighborhood-level attributes and completed purchases, but no household attributes,
-    prices by alternative, listings, inventories, planned unit counts, or unbuilt-site
-    counterfactuals. The output is a conditional, relative utility index—not expected sales,
-    market share, absorption, price, or welfare.
+    prices by alternative, listings, inventories, planned unit counts, formal opening
+    dates, or unbuilt-site counterfactuals.
     """)
     return
 
@@ -99,9 +103,10 @@ def _(mo):
     ## 2. Frozen run contract and input audit
 
     Configuration is external to the notebook. The TOML file freezes sample years, feature
-    candidates, availability windows, validation cohorts, selection rules, numerical
-    tolerances, the random seed, and output paths. The manifest hashes both input artifacts
-    and modeling sources so a result can be tied to the code and data that produced it.
+    candidates, availability windows, entry follow-up, validation cohorts, selection rules,
+    numerical tolerances, the random seed, and output paths. The manifest hashes both input
+    artifacts and modeling sources so a result can be tied to the code and data that
+    produced it.
     """)
     return
 
@@ -119,8 +124,11 @@ def _(mo, model_v1_config, pd):
                 "Primary availability",
                 f"strict trailing {model_v1_config.window_days} days",
             ),
+            ("Entry follow-up", f"{model_v1_config.entry_followup_days} days"),
             ("Rolling validation", ", ".join(map(str, model_v1_config.rolling_years))),
             ("Nested outer years", ", ".join(map(str, model_v1_config.outer_years))),
+            ("Minimum complete episodes", model_v1_config.minimum_complete_episodes),
+            ("Minimum outer episodes", model_v1_config.minimum_outer_episodes),
             ("Training CRS", model_v1_config.training_crs),
             ("Random seed", model_v1_config.seed),
         ],
@@ -140,12 +148,13 @@ def _(mo, model_v1_run):
 def _(mo, model_v1_run):
     mo.vstack(
         [
-            mo.md("### Observed development launch cohorts"),
-            mo.ui.table(model_v1_run.launch_summary),
-            mo.image(str(model_v1_run.figure_paths["launch_cohorts"])),
+            mo.md("### First-observed neighborhood entry episodes"),
+            mo.ui.table(model_v1_run.entry_summary),
+            mo.image(str(model_v1_run.figure_paths["entry_episodes"])),
             mo.md(
-                "Each development receives one validation observation at its first observed "
-                "purchase, preventing high-volume developments from dominating model selection."
+                "An entry starts at a neighborhood's first observed purchase; this is a "
+                "proxy, not a known construction or formal sales-launch date. Only episodes "
+                "with the full fixed follow-up enter validation."
             ),
         ]
     )
@@ -240,17 +249,19 @@ def _(mo):
     mo.md("""
     ## 5. Preregistered model search
 
-    The search is constrained to remain explainable with a small launch sample:
+    The search is constrained to remain explainable with a small entry-episode sample:
 
-    1. Compare nonspatial, linear-spatial, and quadratic-spatial cores.
+    1. Compare nonspatial, linear-spatial, and quadratic-spatial covariate cores.
     2. Select the least complex core within one standard error of the lowest rolling loss.
     3. On that core only, consider one registered grouped job or industrial-cluster
        extension at a time.
     4. Retain extensions only when their coefficient sign is stable across required folds.
-    5. Apply the one-standard-error rule again against the core and supply-only benchmark.
+    5. Apply the one-standard-error rule again to the core and eligible extensions.
 
-    At most one extension can enter the final model. A core without an extension—or failure
-    to beat the benchmark—is an admissible and interpretable result.
+    At most one extension can enter the final model. The calibrated entrant benchmark is a
+    validation hurdle, not a selectable final specification, so the selected model always
+    contains the preregistered neighborhood covariates. Failure to beat the benchmark still
+    blocks publication.
     """)
     return
 
@@ -281,12 +292,16 @@ def _(mo, model_v1_run):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    ## 6. Rolling launch validation and selection
+    ## 6. Rolling entry-episode validation and selection
 
-    For validation year (y), estimation uses purchases strictly before January 1 of
-    (y). Each development first observed in (y) is scored against then-active incumbents
-    using only portable utility. Primary loss is negative log probability; `delta_loss`
-    subtracts the equal-utility choice-set loss, so negative values beat the benchmark.
+    For entry year (y), coefficients are estimated using purchases strictly before January
+    1 of (y). Each candidate is then inserted into every retained market choice set during
+    the 365 days after its first observed purchase. Outcomes are candidate versus rest.
+
+    A common entrant intercept is calibrated on the training episodes for both the
+    covariate model and the benchmark. Binary log loss is averaged within each episode and
+    then across episodes, so transaction-rich neighborhoods do not dominate selection.
+    `mean_delta_loss` subtracts benchmark loss; negative values favor the covariate model.
     """)
     return
 
@@ -299,7 +314,9 @@ def _(mo, model_v1_run):
             mo.image(str(model_v1_run.figure_paths["model_comparison"])),
             mo.md(
                 f"The fixed rule selected **{model_v1_run.final_selection.selected_spec_id}** "
-                f"after first choosing the **{model_v1_run.final_selection.selected_core_id}** core."
+                f"after first choosing the **{model_v1_run.final_selection.selected_core_id}** "
+                f"core. Its validation intercept is "
+                f"`{model_v1_run.final_selection.entry_intercept:.4f}`."
             ),
         ]
     )
@@ -311,10 +328,11 @@ def _(mo):
     mo.md("""
     ## 7. Nested internal validation
 
-    Model selection and evaluation must not use the same launch cohort. For each outer year
-    2023-2025, selection uses only earlier rolling folds; the resulting specification is
-    then evaluated on that outer year's developments. Development-level loss differences
-    are bootstrapped with a one-sided 90% upper bound.
+    Model selection, entrant calibration, and evaluation must not use the same episodes.
+    For each outer year 2023-2024, model selection and both entrant-intercept calibrations
+    use only earlier entry years. The frozen covariate model and calibrated no-covariate
+    benchmark are then evaluated on the outer year's complete episodes. Paired
+    episode-level loss differences receive a one-sided 90% bootstrap upper bound.
 
     Because no later untouched cohort exists, even a passing result is **internally
     validated**, not externally validated.
@@ -326,9 +344,9 @@ def _(mo):
 def _(mo, model_v1_config, model_v1_run):
     _nested = model_v1_run.nested_validation
     _nested_interpretation = (
-        "beats the equal-utility benchmark under the preregistered uncertainty rule"
+        "beats the calibrated entrant benchmark under the preregistered uncertainty rule"
         if _nested.bootstrap_upper_bound < 0
-        else "does not beat the equal-utility benchmark with the required uncertainty margin"
+        else "does not beat the calibrated entrant benchmark with the required uncertainty margin"
     )
     mo.vstack(
         [
@@ -336,8 +354,9 @@ def _(mo, model_v1_config, model_v1_run):
             mo.image(str(model_v1_run.figure_paths["nested_validation"])),
             mo.callout(
                 mo.md(
-                    f"Mean outer loss difference: `{_nested.mean_delta_loss:.4f}`; "
-                    f"one-sided {model_v1_config.confidence_level:.0%} upper bound: "
+                    f"Across **{len(_nested.predictions)} outer episodes**, mean paired loss "
+                    f"difference is `{_nested.mean_delta_loss:.4f}`; the one-sided "
+                    f"{model_v1_config.confidence_level:.0%} upper bound is "
                     f"`{_nested.bootstrap_upper_bound:.4f}`. The nested result "
                     f"**{_nested_interpretation}**."
                 ),
@@ -354,22 +373,78 @@ def _(mo):
     ## 8. Final Biogeme estimation
 
     The fast analytic MNL estimator is used for the repeated, preregistered screen. The
-    selected specification is then refit on all eligible transactions with Biogeme. Robust
-    standard errors describe estimator uncertainty conditional on this specification and
-    dataset; they do not undo model-selection uncertainty or make coefficients causal.
+    selected specification is then refit on all eligible transactions with Biogeme. After
+    that fit, the deployment entrant intercept is recalibrated with the final Biogeme
+    portable coefficients, so the released scorer and final estimator use one coherent
+    parameter set.
+
+    Robust standard errors describe estimator uncertainty conditional on this specification
+    and dataset; they do not include selection or entrant-intercept uncertainty and do not
+    make coefficients causal.
     """)
     return
 
 
 @app.cell(hide_code=True)
-def _(mo, model_v1_run):
+def _(mo, model_v1_config, model_v1_run):
+    _portable_coefficient_results = (
+        model_v1_run.coefficient_table.loc[
+            model_v1_run.coefficient_table["feature"].isin(
+                model_v1_run.model_artifact["portable_features"]
+            )
+        ]
+        .merge(
+            model_v1_run.feature_policy.loc[
+                model_v1_run.feature_policy["model_column"].isin(
+                    model_v1_run.model_artifact["portable_features"]
+                ),
+                ["source_column", "model_column", "scale_denominator"],
+            ],
+            left_on="feature",
+            right_on="model_column",
+            how="left",
+        )
+        .assign(
+            direction=lambda frame: frame["coefficient"].map(
+                lambda value: "positive" if value > 0 else "negative"
+            ),
+            interval_result=lambda frame: frame["robust_p"].map(
+                lambda value: (
+                    f"{model_v1_config.confidence_level:.0%} interval excludes zero"
+                    if value < 1 - model_v1_config.confidence_level
+                    else f"{model_v1_config.confidence_level:.0%} interval overlaps zero"
+                )
+            ),
+        )
+        .loc[
+            :,
+            [
+                "feature",
+                "source_column",
+                "scale_denominator",
+                "coefficient",
+                "robust_se",
+                "robust_p",
+                "direction",
+                "interval_result",
+            ],
+        ]
+    )
     mo.vstack(
         [
+            mo.md(
+                f"Final deployment entrant intercept: "
+                f"`{model_v1_run.deployment_entry_intercept:.5f}`"
+            ),
+            mo.md("### All final parameters"),
             mo.ui.table(model_v1_run.coefficient_table),
-            (
-                mo.image(str(model_v1_run.figure_paths["coefficients"]))
-                if "coefficients" in model_v1_run.figure_paths
-                else mo.md("No portable coefficients exist for the selected benchmark.")
+            mo.md("### Deployable covariate interpretation"),
+            mo.ui.table(_portable_coefficient_results),
+            mo.image(str(model_v1_run.figure_paths["coefficients"])),
+            mo.md(
+                "Signs are conditional associations, not causal effects. Active-sales and "
+                "built-area coefficients are historical nuisance controls and are not "
+                "required for a proposed site."
             ),
         ]
     )
@@ -380,7 +455,7 @@ def _(mo, model_v1_run):
 def _(mo, model_v1_run):
     mo.vstack(
         [
-            mo.md("### Portable utility in the observed reference universe"),
+            mo.md("### Covariate utility in the observed reference universe"),
             mo.hstack(
                 [
                     mo.image(str(model_v1_run.figure_paths["utility_distribution"])),
@@ -388,8 +463,8 @@ def _(mo, model_v1_run):
                 ]
             ),
             mo.md(
-                "These displays reveal interpolation support and spatial patterning; they are "
-                "not maps of causal willingness to pay."
+                "These displays show interpolation support, ranking, and spatial patterning; "
+                "they are not maps of causal willingness to pay."
             ),
         ]
     )
@@ -501,10 +576,16 @@ def _(mo):
     model = load_model_v1("artifacts/model_v1/model.json")
     result = score_candidate_developments(candidate_frame, model)
 
-    result.scores         # utility/odds, percentile, interval, support flags
-    result.contributions  # feature differences from the reference profile
-    result.comparables    # nearest observed neighborhoods in feature space
+    result.scores
+    result.contributions
+    result.comparables
     ```
+
+    `scores` includes covariate utility and odds versus the median profile, reference
+    percentile, a calibrated probability against the frozen observed-neighborhood universe
+    under equal static exposure, coefficient intervals, and support flags. The standardized
+    probability is useful for consistent scenario comparison but is **not** a sales or
+    market-share forecast.
 
     A candidate outside any observed feature range or the spatial convex hull is reported
     but marked `decision_eligible = False`. A failed artifact raises
@@ -547,21 +628,29 @@ def _(mo):
 
     - **Association, not causation.** Coefficients can reflect developer, agency,
       land-market, and infrastructure placement decisions.
+    - **First observation is only an entry proxy.** Construction and formal sales-launch
+      dates are unavailable.
     - **Outcome-history availability.** Recent purchases proxy active supply; true listings
       and inventory are unavailable.
     - **Temporal mismatch.** Most static features are measured in 2025 and attached to
       earlier purchases.
     - **No rejected sites.** Validation cannot learn from feasible developments that were
       considered and never built.
+    - **Limited complete episodes.** Right-censored entries are excluded, and the nested
+      uncertainty calculation remains based on a small number of outer episodes.
     - **Aggregate alternatives.** Household heterogeneity and price sensitivity cannot be
       estimated.
     - **IIA.** The multinomial logit assumes proportional substitution.
+    - **Partial uncertainty.** Score intervals include coefficient covariance, not
+      entrant-intercept calibration, specification-selection, or data-generating
+      uncertainty.
     - **Internal validation only.** The next new data vintage should be scored prospectively
       before any refit or feature change.
 
-    Within current constraints, the useful claim is narrow: model v1 either demonstrates
-    stable internal evidence that portable attributes rank observed launches better than an
-    equal-utility benchmark, or records why evidence is not strong enough for deployment.
+    Within current constraints, the defensible claim is narrow: model v1 can be used to
+    rank in-support proposed neighborhoods and compare their standardized relative utility
+    only if the covariate model beats the calibrated entrant benchmark under nested
+    entry-episode validation and every numerical gate passes.
     """)
     return
 

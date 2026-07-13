@@ -6,20 +6,20 @@
     "status": "passed"
   },
   {
-    "evidence": "benchmark selected; no portable features to score",
+    "evidence": "4 selected portable features",
     "gate": "portable_feature_contract",
     "gate_id": "G01",
-    "status": "not_evaluable"
+    "status": "passed"
   },
   {
-    "evidence": "8,137 matched transactions",
+    "evidence": "8,135 retained purchase occasions",
     "gate": "trailing_choice_set",
     "gate_id": "G02",
     "status": "passed"
   },
   {
-    "evidence": "47 post-2020 launches",
-    "gate": "rolling_validation_contract",
+    "evidence": "42 complete 365-day episodes",
+    "gate": "complete_entry_episode_contract",
     "gate_id": "G03",
     "status": "passed"
   },
@@ -36,21 +36,21 @@
     "status": "passed"
   },
   {
-    "evidence": "portable rank stability is undefined for the benchmark",
+    "evidence": "median rank correlation=0.964; stationarity=0.00079; gradient diff=0.00042; Hessian diff=0.00032",
     "gate": "robustness_and_estimator_checks",
     "gate_id": "G06",
-    "status": "not_evaluable"
+    "status": "passed"
   },
   {
-    "evidence": "mean delta=0.0000; 90% upper=0.0000",
+    "evidence": "mean delta=-0.0509; 90% upper=-0.0327; episodes=18",
     "gate": "nested_internal_validation",
     "gate_id": "G07",
-    "status": "failed"
+    "status": "passed"
   },
   {
-    "evidence": "failed research artifact",
+    "evidence": "usable scorer",
     "gate": "publication",
     "gate_id": "G08",
-    "status": "failed"
+    "status": "passed"
   }
 ]

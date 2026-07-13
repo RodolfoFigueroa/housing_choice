@@ -2,7 +2,7 @@
 
 ## Requirement
 
-Compare three preregistered cores using rolling launch loss:
+Compare three preregistered cores using calibrated rolling entry-episode loss:
 
 1. nonspatial controls;
 2. nonspatial controls plus centered east/north coordinates;

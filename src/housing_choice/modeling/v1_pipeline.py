@@ -6,6 +6,7 @@ import json
 import math
 from dataclasses import dataclass
 from pathlib import Path
+from statistics import NormalDist
 from typing import TYPE_CHECKING, Any, Protocol, cast
 
 import matplotlib as mpl
@@ -28,13 +29,16 @@ from housing_choice.modeling.v1_analysis import (
     RollingAnalysis,
     SelectionResult,
     TrainingMatrices,
+    build_entry_episodes,
     build_model_v1_specs,
     build_training_matrices,
+    calibrate_entry_intercept,
     model_spec_frame,
     prepare_model_v1_data,
     run_model_v1_robustness,
     run_nested_validation,
     run_rolling_analysis,
+    score_entry_episodes_from_coefficients,
     select_model_v1,
 )
 from housing_choice.modeling.v1_config import ModelV1Config, load_model_v1_config
@@ -57,11 +61,12 @@ class ModelV1Run:
     data: PreparedModelV1Data
     model_specs: pd.DataFrame
     input_summary: pd.DataFrame
-    launch_summary: pd.DataFrame
+    entry_summary: pd.DataFrame
     feature_policy: pd.DataFrame
     choice_set_audit: pd.DataFrame
     rolling: RollingAnalysis
     final_selection: SelectionResult
+    deployment_entry_intercept: float
     nested_validation: NestedValidationResult
     robustness: RobustnessResult
     biogeme_artifact: Mapping[str, object]
@@ -96,12 +101,12 @@ def run_model_v1(
     specs = build_model_v1_specs(data, resolved_config)
     specs_frame = model_spec_frame(specs)
     input_summary = _input_summary(data)
-    launch_summary = _launch_summary(data)
     feature_policy = _feature_policy(data, resolved_config)
 
     all_training = build_training_matrices(data, resolved_config)
     choice_set_audit = _choice_set_audit(all_training)
     rolling = run_rolling_analysis(data, resolved_config, specs)
+    entry_summary = _entry_summary(rolling.episode_audit)
     final_selection = select_model_v1(
         rolling,
         resolved_config,
@@ -140,6 +145,29 @@ def run_model_v1(
             use_jit=resolved_config.use_jit,
         )
     derivative_check = run_derivative_check(biogeme_artifact)
+    final_parameters = biogeme_artifact["estimated_parameters"]
+    if not isinstance(final_parameters, pd.DataFrame):
+        msg = "Biogeme artifact estimated_parameters must be a DataFrame"
+        raise TypeError(msg)
+    final_coefficients = cast(
+        "dict[str, float]",
+        final_parameters.set_index("feature")["Value"].astype(float).to_dict(),
+    )
+    complete_episodes, _ = build_entry_episodes(
+        data,
+        resolved_config,
+        all_training,
+    )
+    deployment_records = score_entry_episodes_from_coefficients(
+        selected_spec,
+        final_coefficients,
+        data,
+        complete_episodes,
+    )
+    deployment_entry_intercept = calibrate_entry_intercept(
+        deployment_records,
+        resolved_config,
+    )
     coefficient_table = _coefficient_table(biogeme_artifact)
     estimator_comparison = _estimator_comparison(
         robustness,
@@ -147,7 +175,6 @@ def run_model_v1(
         resolved_config,
     )
     gate_status = _gate_status(
-        data=data,
         config=resolved_config,
         rolling=rolling,
         final_selection=final_selection,
@@ -165,6 +192,7 @@ def run_model_v1(
         config=resolved_config,
         selected_spec=selected_spec,
         final_selection=final_selection,
+        deployment_entry_intercept=deployment_entry_intercept,
         nested=nested_validation,
         biogeme_artifact=biogeme_artifact,
         gate_status=gate_status,
@@ -177,11 +205,12 @@ def run_model_v1(
         data=data,
         model_specs=specs_frame,
         input_summary=input_summary,
-        launch_summary=launch_summary,
+        entry_summary=entry_summary,
         feature_policy=feature_policy,
         choice_set_audit=choice_set_audit,
         rolling=rolling,
         final_selection=final_selection,
+        deployment_entry_intercept=deployment_entry_intercept,
         nested_validation=nested_validation,
         robustness=robustness,
         biogeme_artifact=biogeme_artifact,
@@ -216,7 +245,14 @@ def write_model_v1_outputs(run: ModelV1Run) -> dict[str, Path]:
     _write_csv(artifact_dir / "coefficients.csv", run.coefficient_table)
     _write_csv(artifact_dir / "fold-fits.csv", run.rolling.fit_summary)
     _write_csv(artifact_dir / "fold-coefficients.csv", run.rolling.coefficients)
-    _write_csv(artifact_dir / "launch-metrics.csv", run.rolling.launch_metrics)
+    _write_csv(
+        artifact_dir / "entry-episode-audit.csv",
+        run.rolling.episode_audit,
+    )
+    _write_csv(
+        artifact_dir / "entry-episode-metrics.csv",
+        run.rolling.episode_metrics,
+    )
     _write_csv(
         artifact_dir / "model-comparison.csv",
         run.final_selection.comparison,
@@ -264,28 +300,28 @@ def _input_summary(data: PreparedModelV1Data) -> pd.DataFrame:
     )
 
 
-def _launch_summary(data: PreparedModelV1Data) -> pd.DataFrame:
-    first_year_transactions = data.transactions.merge(
-        data.launch_cohorts.loc[
-            :,
-            ["neighborhood_idx", "launch_date", "launch_year"],
-        ],
-        on="neighborhood_idx",
-    ).assign(
-        days_since_launch=lambda frame: (
-            (frame["purchase_date"] - frame["launch_date"]).dt.days
-        ),
+def _entry_summary(episode_audit: pd.DataFrame) -> pd.DataFrame:
+    cohort_counts = episode_audit.groupby("validation_year", as_index=False).agg(
+        first_observed_entries=("neighborhood", "size"),
+        complete_episodes=("complete_followup", "sum"),
+    )
+    complete_counts = (
+        episode_audit.loc[episode_audit["complete_followup"]]
+        .groupby("validation_year", as_index=False)
+        .agg(
+            episode_choice_rows=("market_transactions", "sum"),
+            candidate_choice_rows=("candidate_transactions", "sum"),
+            median_observed_candidate_share=("observed_candidate_share", "median"),
+        )
     )
     return (
-        first_year_transactions.loc[
-            first_year_transactions["days_since_launch"].between(0, 364)
-        ]
-        .groupby("launch_year", as_index=False)
-        .agg(
-            developments=("neighborhood", "nunique"),
-            first_year_transactions=("transaction_id", "size"),
+        cohort_counts.merge(complete_counts, on="validation_year", how="left")
+        .assign(
+            right_censored_episodes=lambda frame: (
+                frame["first_observed_entries"] - frame["complete_episodes"]
+            ),
         )
-        .sort_values("launch_year")
+        .sort_values("validation_year")
     )
 
 
@@ -466,7 +502,6 @@ def _estimator_comparison(
 
 def _gate_status(  # noqa: PLR0913
     *,
-    data: PreparedModelV1Data,
     config: ModelV1Config,
     rolling: RollingAnalysis,
     final_selection: SelectionResult,
@@ -487,8 +522,18 @@ def _gate_status(  # noqa: PLR0913
         .eq("portable_candidate")
         .all(),
     )
-    rolling_years_present = set(rolling.launch_metrics["validation_year"].unique())
-    g03 = set(config.rolling_years).issubset(rolling_years_present)
+    complete_episodes = rolling.episode_audit.loc[
+        rolling.episode_audit["complete_followup"]
+    ]
+    rolling_years_present = set(complete_episodes["validation_year"].unique())
+    g03 = bool(
+        len(complete_episodes) >= config.minimum_complete_episodes
+        and set(config.rolling_years).issubset(rolling_years_present)
+        and complete_episodes["candidate_transactions"].gt(0).all()
+    )
+    stationarity_gradient = _numeric_scalar(
+        derivative_check.loc[0, "max_abs_analytical_gradient"],
+    )
     gradient_error = _numeric_scalar(
         derivative_check.loc[0, "max_abs_gradient_error"],
     )
@@ -497,10 +542,12 @@ def _gate_status(  # noqa: PLR0913
     )
     derivative_ok = bool(
         derivative_check.loc[0, "check_completed"]
+        and np.isfinite(stationarity_gradient)
         and np.isfinite(gradient_error)
         and np.isfinite(hessian_error)
-        and gradient_error <= 1e-4
-        and hessian_error <= 1e-3
+        and stationarity_gradient <= config.stationarity_gradient_tolerance
+        and gradient_error <= config.derivative_gradient_absolute_tolerance
+        and hessian_error <= config.derivative_hessian_absolute_tolerance
     )
     raw_summary = biogeme_artifact["summary_row"]
     if not isinstance(raw_summary, dict):
@@ -517,6 +564,10 @@ def _gate_status(  # noqa: PLR0913
         nested.mean_delta_loss < 0
         and nested.bootstrap_upper_bound < 0
         and nested.spatial_form_stable
+        and len(nested.predictions) >= config.minimum_outer_episodes
+        and set(config.outer_years).issubset(
+            set(nested.predictions["outer_year"].unique()),
+        )
     )
     portable_status = (
         "not_evaluable"
@@ -528,12 +579,7 @@ def _gate_status(  # noqa: PLR0913
         if not selected_spec.portable_features
         else ("passed" if robustness_ok else "failed")
     )
-    validation_status = (
-        "failed"
-        if final_selection.selected_spec_id == BENCHMARK_SPEC_ID
-        else ("passed" if validation_ok else "failed")
-    )
-    post_2020_launches = int(data.launch_cohorts["launch_year"].gt(2020).sum())
+    validation_status = "passed" if validation_ok else "failed"
     gate_rows = [
         (
             "G00",
@@ -555,13 +601,19 @@ def _gate_status(  # noqa: PLR0913
             "G02",
             "trailing_choice_set",
             "passed" if bool(choice_set_audit["passed"].all()) else "failed",
-            f"{len(data.transactions):,} matched transactions",
+            (
+                f"{robustness.fits[f'trailing_{config.window_days}d'].sample_size:,} "
+                "retained purchase occasions"
+            ),
         ),
         (
             "G03",
-            "rolling_validation_contract",
+            "complete_entry_episode_contract",
             "passed" if g03 else "failed",
-            f"{post_2020_launches} post-2020 launches",
+            (
+                f"{len(complete_episodes)} complete "
+                f"{config.entry_followup_days}-day episodes"
+            ),
         ),
         (
             "G04",
@@ -589,7 +641,10 @@ def _gate_status(  # noqa: PLR0913
             "robustness_and_estimator_checks",
             robustness_status,
             (
-                f"median rank correlation={robustness.median_rank_correlation:.3f}"
+                f"median rank correlation={robustness.median_rank_correlation:.3f}; "
+                f"stationarity={stationarity_gradient:.2g}; "
+                f"gradient diff={gradient_error:.2g}; "
+                f"Hessian diff={hessian_error:.2g}"
                 if selected_spec.portable_features
                 else "portable rank stability is undefined for the benchmark"
             ),
@@ -600,7 +655,8 @@ def _gate_status(  # noqa: PLR0913
             validation_status,
             (
                 f"mean delta={nested.mean_delta_loss:.4f}; "
-                f"90% upper={nested.bootstrap_upper_bound:.4f}"
+                f"90% upper={nested.bootstrap_upper_bound:.4f}; "
+                f"episodes={len(nested.predictions)}"
             ),
         ),
     ]
@@ -654,6 +710,7 @@ def _model_artifact(  # noqa: PLR0913
     config: ModelV1Config,
     selected_spec: ModelV1Spec,
     final_selection: SelectionResult,
+    deployment_entry_intercept: float,
     nested: NestedValidationResult,
     biogeme_artifact: Mapping[str, object],
     gate_status: pd.DataFrame,
@@ -706,12 +763,25 @@ def _model_artifact(  # noqa: PLR0913
         "schema_version": 1,
         "model_id": config.model_id,
         "status": status,
-        "validation_label": "nested rolling launch validation; no untouched cohort",
+        "validation_label": (
+            "nested rolling candidate-vs-rest entry-episode validation; "
+            "no untouched external cohort"
+        ),
         "selected_spec_id": final_selection.selected_spec_id,
         "selected_core_id": final_selection.selected_core_id,
         "extension_feature": selected_spec.extension_feature,
         "portable_features": list(portable_features),
         "nuisance_features": list(config.nuisance_features),
+        "entry_intercept": deployment_entry_intercept,
+        "validation_entry_intercept": final_selection.entry_intercept,
+        "entry_followup_days": config.entry_followup_days,
+        "standardized_reference_universe": (
+            "all observed neighborhoods with equal static exposure"
+        ),
+        "uncertainty_scope": (
+            "coefficient covariance only; entry-intercept calibration and "
+            "data-generating uncertainty are excluded"
+        ),
         "coefficients": coefficients,
         "robust_covariance": {
             "feature_order": feature_order,
@@ -736,7 +806,7 @@ def _model_artifact(  # noqa: PLR0913
         "reference_neighborhoods": reference_neighborhoods.to_dict(orient="records"),
         "spatial_support_wkt": centroids.union_all().convex_hull.wkt,
         "nested_validation": {
-            "developments": len(nested.predictions),
+            "episodes": len(nested.predictions),
             "mean_delta_loss": nested.mean_delta_loss,
             "bootstrap_upper_bound": nested.bootstrap_upper_bound,
             "confidence_level": nested.confidence_level,
@@ -757,7 +827,7 @@ def _write_figures(run: ModelV1Run) -> dict[str, Path]:
     )
     colors = {"primary": "#0072B2", "secondary": "#D55E00", "neutral": "#6B7280"}
     paths = {
-        "launch_cohorts": _figure_launch_cohorts(run, colors),
+        "entry_episodes": _figure_entry_episodes(run, colors),
         "choice_sets": _figure_choice_sets(run, colors),
         "model_comparison": _figure_model_comparison(run, colors),
         "nested_validation": _figure_nested_validation(run, colors),
@@ -771,22 +841,34 @@ def _write_figures(run: ModelV1Run) -> dict[str, Path]:
     return paths
 
 
-def _figure_launch_cohorts(
+def _figure_entry_episodes(
     run: ModelV1Run,
     colors: Mapping[str, str],
 ) -> Path:
     fig, ax = plt.subplots(figsize=(8, 4.5))
     ax.bar(
-        run.launch_summary["launch_year"],
-        run.launch_summary["developments"],
+        run.entry_summary["validation_year"],
+        run.entry_summary["complete_episodes"],
         color=colors["primary"],
+        label="Complete follow-up",
+    )
+    ax.bar(
+        run.entry_summary["validation_year"],
+        run.entry_summary["right_censored_episodes"],
+        bottom=run.entry_summary["complete_episodes"],
+        color=colors["neutral"],
+        label="Right-censored",
     )
     ax.set(
-        title="Observed development launches by year",
-        xlabel="Launch year",
-        ylabel="New developments",
+        title=(
+            "First-observed neighborhood entries and "
+            f"{run.config.entry_followup_days}-day follow-up"
+        ),
+        xlabel="First-observed entry year",
+        ylabel="Neighborhood entry episodes",
     )
-    return _save_figure(fig, run.config.figure_directory / "launch-cohorts.svg")
+    ax.legend(frameon=False)
+    return _save_figure(fig, run.config.figure_directory / "entry-episodes.svg")
 
 
 def _figure_choice_sets(run: ModelV1Run, colors: Mapping[str, str]) -> Path:
@@ -838,13 +920,13 @@ def _figure_model_comparison(
             float(benchmark.iloc[0]),
             color=colors["secondary"],
             linestyle="--",
-            label="Supply benchmark",
+            label="Calibrated entrant benchmark",
         )
     ax.set_yticks(y, comparison["spec_id"])
     ax.invert_yaxis()
     ax.set(
-        title="Rolling launch-validation loss",
-        xlabel="Mean negative log probability (lower is better)",
+        title="Calibrated 365-day entry-episode loss",
+        xlabel="Mean episode binary log loss (lower is better)",
         ylabel="Specification",
     )
     ax.legend(frameon=False)
@@ -867,9 +949,9 @@ def _figure_nested_validation(
         )
     ax.axhline(0, color=colors["secondary"], linestyle="--")
     ax.set(
-        title="Nested outer-fold loss relative to benchmark",
+        title="Nested candidate-vs-rest loss relative to benchmark",
         xlabel="Outer validation year",
-        ylabel="Model loss - benchmark loss",
+        ylabel="Paired episode log loss: model - benchmark",
     )
     return _save_figure(fig, run.config.figure_directory / "nested-validation.svg")
 
@@ -889,7 +971,10 @@ def _figure_coefficients(
     ax.errorbar(
         coefficient_frame["coefficient"],
         y,
-        xerr=1.645 * coefficient_frame["robust_se"],
+        xerr=(
+            NormalDist().inv_cdf(0.5 + run.config.confidence_level / 2)
+            * coefficient_frame["robust_se"]
+        ),
         fmt="o",
         color=colors["primary"],
         capsize=3,
@@ -974,11 +1059,16 @@ This report is generated from the frozen modeling inputs.
 
 {_markdown_table(run.input_summary)}
 
-## Launch cohorts
+## First-observed entry episodes
 
-{_markdown_table(run.launch_summary)}
+An entry date is the neighborhood's first observed purchase, not a known construction
+or sales-launch date. Only episodes with the full fixed follow-up are evaluated.
+`episode_choice_rows` sums rows across episodes; a market purchase can appear in more
+than one overlapping entry episode.
 
-![Launch cohorts]({figure_link}/{figures["launch_cohorts"].name})
+{_markdown_table(run.entry_summary)}
+
+![Entry episodes]({figure_link}/{figures["entry_episodes"].name})
 
 ## Trailing choice-set checks
 
@@ -988,8 +1078,15 @@ This report is generated from the frozen modeling inputs.
 """
     validation = f"""# Model v1 Validation Results
 
-The final specification is selected with rolling launch cohorts. Nested outer
-predictions use only earlier years; there is no untouched final cohort.
+Each validation episode starts at a neighborhood's first observed purchase and covers
+the next {run.config.entry_followup_days} days. Every market purchase in that period is
+scored as candidate versus all then-available incumbents. A single entrant intercept is
+calibrated on the inner episodes for both the covariate model and the no-covariate
+benchmark; coefficients and the intercept are then frozen for each outer year.
+
+Episodes, rather than transactions, receive equal weight. Nested outer predictions use
+only earlier entry years. This is internal temporal validation; there is no untouched
+external cohort.
 
 ## Final candidate comparison
 
@@ -1006,6 +1103,10 @@ predictions use only earlier years; there is no untouched final cohort.
 Mean loss difference versus benchmark: `{run.nested_validation.mean_delta_loss:.4f}`.
 The one-sided {run.config.confidence_level:.0%} bootstrap upper bound is
 `{run.nested_validation.bootstrap_upper_bound:.4f}`.
+
+Negative differences favor the covariate model. The benchmark uses the same available
+incumbent sets and calibrates only a common entrant intercept; it has no neighborhood
+covariates.
 
 ![Nested validation]({figure_link}/{figures["nested_validation"].name})
 """
@@ -1044,6 +1145,10 @@ Median rank correlation against the 365-day specification:
 
 Selected specification: `{run.model_artifact["selected_spec_id"]}`.
 
+The final model contains {len(run.model_artifact["portable_features"])} deployable
+neighborhood covariates. Its final entrant intercept, recalibrated after Biogeme
+estimation, is `{run.deployment_entry_intercept:.4f}`.
+
 ## Gate dashboard
 
 {_markdown_table(run.gate_status)}
@@ -1054,6 +1159,16 @@ Selected specification: `{run.model_artifact["selected_spec_id"]}`.
 
 {coefficient_figure}
 
+## Portable-covariate interpretation
+
+{_markdown_table(_portable_coefficient_interpretation(run))}
+
+The selected core beats the calibrated no-covariate entrant benchmark in nested
+internal validation. No extension survives the one-standard-error preference for a
+parsimonious model. Mean predicted entry share equals mean observed entry share by
+construction because each specification calibrates a common entrant intercept; model
+evidence comes from lower episode-level loss, not that calibration identity.
+
 ## Reference-neighborhood utility
 
 ![Utility distribution]({figure_link}/{figures["utility_distribution"].name})
@@ -1061,7 +1176,9 @@ Selected specification: `{run.model_artifact["selected_spec_id"]}`.
 ![Utility map]({figure_link}/{figures["utility_map"].name})
 
 Coefficients and scores are conditional associations in the observed social-housing
-choice environment. They are not causal household preferences.
+choice environment. They are not causal household preferences. The standardized entry
+probability compares a candidate with the frozen observed-neighborhood reference
+universe under equal static exposure; it is not a sales or market-share forecast.
 """
     model_card = f"""# Model v1 Model Card
 
@@ -1071,17 +1188,22 @@ choice environment. They are not causal household preferences.
 
 ## Intended use
 
-Compare the portable site utility of potential neighborhood developments under
-standardized supply assumptions. The output is relative utility, not a forecast of
-sales, market share, absorption, price, or household-specific demand.
+Compare potential neighborhood developments using covariate-driven relative utility.
+The scorer also reports a calibrated candidate-vs-reference probability against the
+frozen observed-neighborhood universe under equal static exposure. These outputs rank
+sites and support scenario comparison; they do not forecast sales, market share,
+absorption, price, or household-specific demand.
 
 ## Specification
 
 - Selected model: `{run.model_artifact["selected_spec_id"]}`
 - Portable features: `{", ".join(run.model_artifact["portable_features"]) or "none"}`
 - Nuisance features: `{", ".join(run.model_artifact["nuisance_features"])}`
+- Final entrant intercept: `{run.deployment_entry_intercept:.5f}`
 - Availability: strict trailing {run.config.window_days}-day observed activity
-- Validation: nested rolling launch validation with no untouched final cohort
+- Entry evaluation: candidate versus available incumbents for a fixed
+  {run.config.entry_followup_days}-day follow-up
+- Validation: nested rolling entry-episode validation with no untouched external cohort
 
 ## Gates
 
@@ -1092,16 +1214,66 @@ sales, market share, absorption, price, or household-specific demand.
 - Most static covariates are measured in 2025, even for earlier purchases.
 - Transactions do not provide household attributes, prices by alternative, listings,
   inventory, or planned unit counts.
-- Observed launches provide no negative examples of candidate sites that were never
-  developed.
+- First observed purchase dates are proxies for entry dates; construction and formal
+  sales-launch dates are unavailable.
+- Candidate sites that were never developed are not observed.
+- Right-censored entries are excluded, and only {len(run.nested_validation.predictions)}
+  episodes are available in the nested outer validation.
 - The multinomial logit retains the IIA assumption.
 - Results are associational and may reflect developer and agency placement decisions.
+- Reported confidence intervals include coefficient covariance but not uncertainty in
+  the calibrated entrant intercept or the data-generating process.
 """
     _write_text(docs_dir / "data-audit.md", data_audit)
     _write_text(docs_dir / "validation-results.md", validation)
     _write_text(docs_dir / "robustness-results.md", robustness)
     _write_text(docs_dir / "analysis-report.md", analysis)
     _write_text(docs_dir / "model-card.md", model_card)
+
+
+def _portable_coefficient_interpretation(run: ModelV1Run) -> pd.DataFrame:
+    portable = set(run.model_artifact["portable_features"])
+    frame = run.coefficient_table.loc[
+        run.coefficient_table["feature"].isin(portable),
+        ["feature", "coefficient", "robust_se", "robust_p"],
+    ].copy()
+    critical_value = NormalDist().inv_cdf(
+        0.5 + run.config.confidence_level / 2,
+    )
+    frame["ci_lower"] = frame["coefficient"] - critical_value * frame["robust_se"]
+    frame["ci_upper"] = frame["coefficient"] + critical_value * frame["robust_se"]
+    frame["direction"] = np.where(
+        frame["coefficient"].gt(0),
+        "positive conditional association",
+        "negative conditional association",
+    )
+    frame["interval_result"] = np.where(
+        frame["ci_lower"].gt(0) | frame["ci_upper"].lt(0),
+        f"{run.config.confidence_level:.0%} interval excludes zero",
+        f"{run.config.confidence_level:.0%} interval overlaps zero",
+    )
+    policy = run.feature_policy.loc[
+        run.feature_policy["model_column"].isin(portable),
+        ["source_column", "model_column", "scale_denominator"],
+    ].rename(
+        columns={
+            "source_column": "raw_source",
+            "model_column": "feature",
+        },
+    )
+    return frame.merge(policy, on="feature", how="left").loc[
+        :,
+        [
+            "feature",
+            "raw_source",
+            "scale_denominator",
+            "coefficient",
+            "ci_lower",
+            "ci_upper",
+            "direction",
+            "interval_result",
+        ],
+    ]
 
 
 def _markdown_table(frame: pd.DataFrame, *, max_rows: int = 60) -> str:

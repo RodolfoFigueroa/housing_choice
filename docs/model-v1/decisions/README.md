@@ -8,3 +8,4 @@ These accepted records explain choices that cannot be inferred safely from code 
 - [D004 — Constrained feature search](D004-constrained-search.md)
 - [D005 — Nested internal validation](D005-nested-validation.md)
 - [D006 — Fail-closed publication](D006-fail-closed-publication.md)
+- [D007 — Entry calibration](D007-entry-calibration.md)

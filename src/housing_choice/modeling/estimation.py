@@ -8,7 +8,7 @@ import numpy as np
 import pandas as pd
 from biogeme import models
 from biogeme.biogeme import BIOGEME
-from biogeme.expressions import Beta, Variable
+from biogeme.expressions import Beta, ExpressionOrNumeric, Variable
 from biogeme.parameters import Parameters
 from biogeme.results_processing import get_pandas_estimated_parameters
 from scipy.optimize import minimize
@@ -31,6 +31,7 @@ ModelArtifact = dict[str, object]
 
 
 class DerivativeCheckResult(Protocol):
+    analytical_gradient: np.ndarray
     errors_gradient: np.ndarray
     errors_hessian: np.ndarray
 
@@ -260,8 +261,8 @@ def fit_biogeme_model(  # noqa: PLR0913
         for feature, beta_name in beta_name_by_feature.items()
     }
 
-    utilities = {}
-    availability = {}
+    utilities: dict[int, ExpressionOrNumeric] = {}
+    availability: dict[int, ExpressionOrNumeric] = {}
     for idx in range(len(neighborhood_features)):
         var_map = {
             feature: Variable(f"{feature}_{idx}") for feature in model_feature_cols
@@ -362,8 +363,8 @@ def fit_biogeme_availability_model(  # noqa: PLR0913
         for feature, beta_name in beta_name_by_feature.items()
     }
 
-    utilities = {}
-    availability_expr = {}
+    utilities: dict[int, ExpressionOrNumeric] = {}
+    availability_expr: dict[int, ExpressionOrNumeric] = {}
     for idx in range(len(neighborhood_features)):
         var_map = {
             feature: Variable(f"{feature}_{idx}") for feature in model_feature_cols
@@ -434,6 +435,9 @@ def run_derivative_check(artifact: Mapping[str, object]) -> pd.DataFrame:
                 {
                     "spec_id": artifact["spec_id"],
                     "check_completed": True,
+                    "max_abs_analytical_gradient": float(
+                        np.max(np.abs(check.analytical_gradient)),
+                    ),
                     "max_abs_gradient_error": float(
                         np.max(np.abs(check.errors_gradient)),
                     ),
@@ -450,6 +454,7 @@ def run_derivative_check(artifact: Mapping[str, object]) -> pd.DataFrame:
                 {
                     "spec_id": artifact["spec_id"],
                     "check_completed": False,
+                    "max_abs_analytical_gradient": np.nan,
                     "max_abs_gradient_error": np.nan,
                     "max_abs_hessian_error": np.nan,
                     "error": str(exc),

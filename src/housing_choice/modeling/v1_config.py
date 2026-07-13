@@ -22,6 +22,11 @@ class ModelV1Config:
     min_available_alternatives: int
     rolling_years: tuple[int, ...]
     outer_years: tuple[int, ...]
+    entry_followup_days: int
+    entry_intercept_lower_bound: float
+    entry_intercept_upper_bound: float
+    minimum_complete_episodes: int
+    minimum_outer_episodes: int
     bootstrap_resamples: int
     confidence_level: float
     minimum_rank_correlation: float
@@ -39,6 +44,9 @@ class ModelV1Config:
     coefficient_absolute_tolerance: float
     log_likelihood_relative_tolerance: float
     log_likelihood_absolute_tolerance: float
+    stationarity_gradient_tolerance: float
+    derivative_gradient_absolute_tolerance: float
+    derivative_hessian_absolute_tolerance: float
     artifact_directory: Path
     documentation_directory: Path
     figure_directory: Path
@@ -87,6 +95,17 @@ def load_model_v1_config(
         ),
         rolling_years=_int_tuple(validation["rolling_years"]),
         outer_years=_int_tuple(validation["outer_years"]),
+        entry_followup_days=_as_int(validation["entry_followup_days"]),
+        entry_intercept_lower_bound=_as_float(
+            validation["entry_intercept_lower_bound"],
+        ),
+        entry_intercept_upper_bound=_as_float(
+            validation["entry_intercept_upper_bound"],
+        ),
+        minimum_complete_episodes=_as_int(
+            validation["minimum_complete_episodes"],
+        ),
+        minimum_outer_episodes=_as_int(validation["minimum_outer_episodes"]),
         bootstrap_resamples=_as_int(validation["bootstrap_resamples"]),
         confidence_level=_as_float(validation["confidence_level"]),
         minimum_rank_correlation=_as_float(
@@ -117,6 +136,15 @@ def load_model_v1_config(
         ),
         log_likelihood_absolute_tolerance=_as_float(
             estimation["log_likelihood_absolute_tolerance"],
+        ),
+        stationarity_gradient_tolerance=_as_float(
+            estimation["stationarity_gradient_tolerance"],
+        ),
+        derivative_gradient_absolute_tolerance=_as_float(
+            estimation["derivative_gradient_absolute_tolerance"],
+        ),
+        derivative_hessian_absolute_tolerance=_as_float(
+            estimation["derivative_hessian_absolute_tolerance"],
         ),
         artifact_directory=_rooted_path(root, outputs["artifact_directory"]),
         documentation_directory=_rooted_path(
@@ -189,12 +217,7 @@ def _validate_model_v1_config(config: ModelV1Config) -> None:
     if config.min_available_alternatives < 2:
         msg = "min_available_alternatives must be at least 2"
         raise ValueError(msg)
-    if tuple(sorted(config.rolling_years)) != config.rolling_years:
-        msg = "rolling_years must be sorted"
-        raise ValueError(msg)
-    if not set(config.outer_years).issubset(config.rolling_years):
-        msg = "outer_years must be a subset of rolling_years"
-        raise ValueError(msg)
+    _validate_validation_contract(config)
     if not 0 < config.confidence_level < 1:
         msg = "confidence_level must be between zero and one"
         raise ValueError(msg)
@@ -208,4 +231,30 @@ def _validate_model_v1_config(config: ModelV1Config) -> None:
         raise ValueError(msg)
     if set(portable).intersection(config.nuisance_features):
         msg = "portable and nuisance features must not overlap"
+        raise ValueError(msg)
+    derivative_tolerances = (
+        config.stationarity_gradient_tolerance,
+        config.derivative_gradient_absolute_tolerance,
+        config.derivative_hessian_absolute_tolerance,
+    )
+    if any(tolerance <= 0 for tolerance in derivative_tolerances):
+        msg = "derivative and stationarity tolerances must be positive"
+        raise ValueError(msg)
+
+
+def _validate_validation_contract(config: ModelV1Config) -> None:
+    if tuple(sorted(config.rolling_years)) != config.rolling_years:
+        msg = "rolling_years must be sorted"
+        raise ValueError(msg)
+    if not set(config.outer_years).issubset(config.rolling_years):
+        msg = "outer_years must be a subset of rolling_years"
+        raise ValueError(msg)
+    if config.entry_followup_days <= 0:
+        msg = "entry_followup_days must be positive"
+        raise ValueError(msg)
+    if config.entry_intercept_lower_bound >= config.entry_intercept_upper_bound:
+        msg = "entry intercept bounds must be ordered"
+        raise ValueError(msg)
+    if config.minimum_complete_episodes < 2 or config.minimum_outer_episodes < 2:
+        msg = "episode minimums must be at least two"
         raise ValueError(msg)

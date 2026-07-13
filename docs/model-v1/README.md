@@ -56,8 +56,9 @@ Transaction estimation also uses observed active sales and year-specific built a
 as nuisance terms. They improve the historical choice model but are excluded from
 candidate-site utility because they are unknown before construction.
 
-Candidate scoring is always relative to a frozen reference profile. The API reports
-relative utility, relative odds, observed-neighborhood percentile, uncertainty,
-feature contributions, nearest observed comparables, and support warnings. It does
-not report expected unit sales, market share, absorption, price, welfare, or a causal
-effect.
+Candidate scoring is always relative to frozen references. The API reports
+covariate-driven utility and odds versus a median profile, observed-neighborhood
+percentile, a calibrated probability against the full observed-neighborhood reference
+universe under equal static exposure, uncertainty, feature contributions, nearest
+observed comparables, and support warnings. It does not report expected unit sales,
+market share, absorption, price, welfare, or a causal effect.

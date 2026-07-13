@@ -3,7 +3,7 @@
 **Status:** Accepted
 
 The available covariate universe is frozen, but unrestricted subset search would be
-unstable with few launch cohorts. Model v1 first selects among three spatial cores,
+unstable with few complete entry episodes. Model v1 first selects among three spatial cores,
 then considers one interpretable extension from registered job and industrial-cluster
 families. A sign-stability screen and one-standard-error rule favor parsimonious models.
 

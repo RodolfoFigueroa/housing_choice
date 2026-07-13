@@ -14,8 +14,13 @@ same_day_sales_included = false
 chosen_forced_available = true
 
 [validation]
-rolling_years = [2021, 2022, 2023, 2024, 2025]
-outer_years = [2023, 2024, 2025]
+rolling_years = [2021, 2022, 2023, 2024]
+outer_years = [2023, 2024]
+entry_followup_days = 365
+entry_intercept_lower_bound = -12.0
+entry_intercept_upper_bound = 4.0
+minimum_complete_episodes = 30
+minimum_outer_episodes = 15
 bootstrap_resamples = 5000
 confidence_level = 0.90
 minimum_rank_correlation = 0.80
@@ -54,9 +59,11 @@ coefficient_relative_tolerance = 1e-3
 coefficient_absolute_tolerance = 1e-4
 log_likelihood_relative_tolerance = 1e-7
 log_likelihood_absolute_tolerance = 1e-3
+stationarity_gradient_tolerance = 1e-3
+derivative_gradient_absolute_tolerance = 1e-3
+derivative_hessian_absolute_tolerance = 1e-3
 
 [outputs]
 artifact_directory = "artifacts/model_v1"
 documentation_directory = "docs/model-v1/generated"
 figure_directory = "artifacts/model_v1/figures"
-

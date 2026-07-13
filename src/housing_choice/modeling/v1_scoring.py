@@ -9,6 +9,7 @@ import geopandas as gpd
 import numpy as np
 import pandas as pd
 import shapely
+from scipy.special import expit, logsumexp
 from scipy.stats import norm
 
 if TYPE_CHECKING:
@@ -51,9 +52,12 @@ def load_model_v1(path: str | Path) -> ModelV1Artifact:
     required = {
         "status",
         "portable_features",
+        "entry_intercept",
+        "entry_followup_days",
         "coefficients",
         "robust_covariance",
         "training_crs",
+        "centroid_origin",
         "feature_catalog",
         "job_groups",
         "reference_profile",
@@ -123,6 +127,27 @@ def score_candidate_developments(
     reference_x = reference_rows.loc[:, list(portable_features)].to_numpy(dtype=float)
     reference_utility = reference_x @ beta
     candidate_utility = feature_values @ beta
+    reference_logsum = float(logsumexp(reference_utility))
+    entry_intercept = float(payload["entry_intercept"])
+    standardized_entry_log_odds = entry_intercept + candidate_utility - reference_logsum
+    standardized_entry_probability = expit(standardized_entry_log_odds)
+    reference_weights = np.exp(reference_utility - reference_logsum)
+    standardized_gradient = feature_values - reference_weights @ reference_x
+    standardized_log_odds_variance = np.einsum(
+        "ij,jk,ik->i",
+        standardized_gradient,
+        portable_covariance,
+        standardized_gradient,
+    )
+    standardized_log_odds_se = np.sqrt(
+        np.clip(standardized_log_odds_variance, 0, None),
+    )
+    standardized_ci_lower = expit(
+        standardized_entry_log_odds - critical_value * standardized_log_odds_se,
+    )
+    standardized_ci_upper = expit(
+        standardized_entry_log_odds + critical_value * standardized_log_odds_se,
+    )
     percentiles = np.array(
         [
             (
@@ -158,6 +183,10 @@ def score_candidate_developments(
             "candidate_id": transformed["candidate_id"].astype(str).to_numpy(),
             "relative_utility": relative_utility,
             "relative_odds": np.exp(np.clip(relative_utility, -700, 700)),
+            "standardized_entry_log_odds": standardized_entry_log_odds,
+            "standardized_entry_probability": standardized_entry_probability,
+            "standardized_entry_probability_ci_lower": standardized_ci_lower,
+            "standardized_entry_probability_ci_upper": standardized_ci_upper,
             "reference_percentile": percentiles,
             "utility_se": utility_se,
             "utility_ci_lower": relative_utility - critical_value * utility_se,

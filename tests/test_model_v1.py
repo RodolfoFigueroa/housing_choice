@@ -19,8 +19,9 @@ from housing_choice.modeling import (
     score_candidate_developments,
 )
 from housing_choice.modeling.v1_analysis import (
-    ModelV1Spec,
-    aggregate_launch_metrics,
+    EntryPredictionRecord,
+    calibrate_entry_intercept,
+    entry_episode_metrics,
     select_one_standard_error,
 )
 
@@ -59,39 +60,36 @@ def test_one_standard_error_prefers_simpler_eligible_model() -> None:
     assert select_one_standard_error(comparison) == "simple"
 
 
-def test_launch_metric_aggregation_is_development_weighted() -> None:
-    specs = {
-        "simple": ModelV1Spec("simple", ("x",), "simple", None, "core"),
-    }
-    metrics = pd.DataFrame(
-        {
-            "spec_id": ["simple", "simple"],
-            "validation_year": [2021, 2022],
-            "neighborhood": ["A", "B"],
-            "loss": [1.0, 3.0],
-            "delta_loss": [-0.5, 0.5],
-            "portable_percentile": [0.8, 0.2],
-            "top_quartile": [True, False],
-        },
+def test_entry_intercept_calibration_uses_binary_episode_outcomes() -> None:
+    config = load_model_v1_config()
+    record = EntryPredictionRecord(
+        spec_id="simple",
+        validation_year=2021,
+        neighborhood_idx=0,
+        neighborhood="A",
+        entry_date=pd.Timestamp("2021-01-01"),
+        followup_end_date=pd.Timestamp("2022-01-01"),
+        log_odds=np.zeros(2),
+        chosen_candidate=np.array([True, False]),
     )
 
-    aggregate = aggregate_launch_metrics(
-        metrics,
-        specs,
-        (2021, 2022),
-        ("simple",),
-    )
+    intercept = calibrate_entry_intercept((record,), config)
+    metrics = entry_episode_metrics((record,), intercept)
 
-    assert aggregate.loc[0, "developments"] == 2
-    assert aggregate.loc[0, "mean_loss"] == 2.0
-    assert aggregate.loc[0, "mean_delta_loss"] == 0.0
+    assert abs(intercept) < 1e-5
+    assert metrics.loc[0, "market_transactions"] == 2
+    assert metrics.loc[0, "candidate_transactions"] == 1
+    loss = metrics["binary_loss"].astype(float).iloc[0]
+    assert np.isclose(loss, np.log(2))
 
 
 def test_config_contract_loads_and_validates() -> None:
     config = load_model_v1_config()
 
     assert config.window_days == 365
-    assert config.outer_years == (2023, 2024, 2025)
+    assert config.outer_years == (2023, 2024)
+    assert config.entry_followup_days == 365
+    assert config.derivative_gradient_absolute_tolerance == 1e-3
     assert config.linear_core[-2:] == ("centroid_east_km", "centroid_north_km")
     assert replace(config, bootstrap_resamples=10).bootstrap_resamples == 10
 
@@ -122,6 +120,15 @@ def test_raw_candidate_scoring_uses_frozen_transform(tmp_path: Path) -> None:
     np.testing.assert_allclose(
         result.scores["reference_percentile"].to_numpy(dtype=float),
         [0.75],
+    )
+    expected_log_odds = 0.5 + 2.0 - np.logaddexp(0.0, 2.0)
+    np.testing.assert_allclose(
+        result.scores["standardized_entry_log_odds"].to_numpy(dtype=float),
+        [expected_log_odds],
+    )
+    np.testing.assert_allclose(
+        result.scores["standardized_entry_probability"].to_numpy(dtype=float),
+        [1 / (1 + np.exp(-expected_log_odds))],
     )
     assert bool(result.scores.loc[0, "decision_eligible"])
     assert np.isclose(result.contributions["utility_contribution"].sum(), 1.0)
@@ -154,6 +161,8 @@ def _usable_artifact() -> dict[str, object]:
         "model_id": "test-model",
         "status": "usable",
         "portable_features": ["accessibility_services_scaled"],
+        "entry_intercept": 0.5,
+        "entry_followup_days": 365,
         "coefficients": {"accessibility_services_scaled": 2.0},
         "robust_covariance": {
             "feature_order": ["accessibility_services_scaled"],

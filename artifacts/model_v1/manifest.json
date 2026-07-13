@@ -1,8 +1,8 @@
 {
   "configuration": {
-    "bytes": 1637,
+    "bytes": 1909,
     "path": "/home/lain/Documents/housing_choice/config/model_v1.toml",
-    "sha256": "316c8da6bdbd20f3ec2e0b4ddc16ca230d2f3039c8aa2cf393633a7863c7346e"
+    "sha256": "00772a19fd49c4cb52a8f89ae3ab6880614fbf40f887de9fcf8186e4e7c1b3ef"
   },
   "data": {
     "neighborhood_features": {
@@ -52,9 +52,9 @@
       "sha256": "a98c17a363b599c7c2c8b2e4b597d45b1c9c92d619be9838967f705ac490f107"
     },
     {
-      "bytes": 20462,
+      "bytes": 20854,
       "path": "/home/lain/Documents/housing_choice/src/housing_choice/modeling/estimation.py",
-      "sha256": "24ab5860990ec9aa129e44f8134d7aa14d3990d8f5ff6983168e7a7478c9f25f"
+      "sha256": "cc1c95a98f8390800efb4e70e52ad860bf9900ed7229b472462e39ee5d839413"
     },
     {
       "bytes": 13346,
@@ -82,24 +82,24 @@
       "sha256": "d3b9c1e14118d17ac586a8c4e0a40fda92c20a9d09ddc48a0379b5903f67d0b5"
     },
     {
-      "bytes": 28613,
+      "bytes": 37024,
       "path": "/home/lain/Documents/housing_choice/src/housing_choice/modeling/v1_analysis.py",
-      "sha256": "2b1c5fd12603b7ada27f15b2b7f8a3c00bd578f500607ae24c859e74883c8c53"
+      "sha256": "2b3ced06b477b4df5a01cd7ff45d02af844d037b4d5f4f94d501c6f3653b5af1"
     },
     {
-      "bytes": 7627,
+      "bytes": 9742,
       "path": "/home/lain/Documents/housing_choice/src/housing_choice/modeling/v1_config.py",
-      "sha256": "340ffca5081e40febe44bec318d36255ccfa947437184e474266f11ed15bc620"
+      "sha256": "b1157fc25496b9e5af05016739dd5d029d4b1309285a85cf3e9fc8c940e759b4"
     },
     {
-      "bytes": 40179,
+      "bytes": 47853,
       "path": "/home/lain/Documents/housing_choice/src/housing_choice/modeling/v1_pipeline.py",
-      "sha256": "0779405dab7bd3e175327224daab10a1985194f5467b6a7890a2f2641f64f95f"
+      "sha256": "42926c5aa09e0185d964b7be7ead2ba4431d6f350151d0d80c822eadd4baa758"
     },
     {
-      "bytes": 15005,
+      "bytes": 16377,
       "path": "/home/lain/Documents/housing_choice/src/housing_choice/modeling/v1_scoring.py",
-      "sha256": "449ee712d6e3d972b992b013600299c99d699fbc74814e3067c2492cc3e40263"
+      "sha256": "25e96eb06ba02e7235033ea2c058a8ac40076bc049df6c02481901438977ff56"
     }
   ]
 }

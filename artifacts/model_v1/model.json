@@ -4,10 +4,16 @@
     "y": 2340664.8877777653
   },
   "coefficients": {
-    "log_active_sales_12m": 0.7209824697977752,
-    "log_built_area_ha": -0.3268696790046486
+    "access_is_restricted": -0.5082729864714439,
+    "accessibility_services_scaled": 0.02615862043047107,
+    "log_active_sales_12m": 0.49422956678296204,
+    "log_built_area_ha": -0.5708120955283954,
+    "travel_time_city_center_scaled": 0.7480265568879662,
+    "travel_time_nearest_crossing_scaled": -0.06711382463001739
   },
   "confidence_level": 0.9,
+  "entry_followup_days": 365,
+  "entry_intercept": 0.7445043472522094,
   "extension_feature": null,
   "feature_catalog": [
     {
@@ -2146,7 +2152,32 @@
       "source_column": "min(travel_time_crossing_west, travel_time_crossing_east)"
     }
   ],
-  "feature_support": {},
+  "feature_support": {
+    "access_is_restricted": {
+      "max": 1.0,
+      "mean": 0.4,
+      "min": 0.0,
+      "std": 0.48989794855663565
+    },
+    "accessibility_services_scaled": {
+      "max": 9.778745867172924,
+      "mean": 3.940417445111428,
+      "min": 0.005246314829723122,
+      "std": 2.033079744735942
+    },
+    "travel_time_city_center_scaled": {
+      "max": 5.965030024360106,
+      "mean": 3.663034473416944,
+      "min": 1.3280423377456563,
+      "std": 1.3030978282492565
+    },
+    "travel_time_nearest_crossing_scaled": {
+      "max": 5.0805499542298715,
+      "mean": 3.108999540152389,
+      "min": 0.7920156659999086,
+      "std": 1.0107576065174795
+    }
+  },
   "gate_status": [
     {
       "evidence": "cold-start relative site utility",
@@ -2155,20 +2186,20 @@
       "status": "passed"
     },
     {
-      "evidence": "benchmark selected; no portable features to score",
+      "evidence": "4 selected portable features",
       "gate": "portable_feature_contract",
       "gate_id": "G01",
-      "status": "not_evaluable"
+      "status": "passed"
     },
     {
-      "evidence": "8,137 matched transactions",
+      "evidence": "8,135 retained purchase occasions",
       "gate": "trailing_choice_set",
       "gate_id": "G02",
       "status": "passed"
     },
     {
-      "evidence": "47 post-2020 launches",
-      "gate": "rolling_validation_contract",
+      "evidence": "42 complete 365-day episodes",
+      "gate": "complete_entry_episode_contract",
       "gate_id": "G03",
       "status": "passed"
     },
@@ -2185,22 +2216,22 @@
       "status": "passed"
     },
     {
-      "evidence": "portable rank stability is undefined for the benchmark",
+      "evidence": "median rank correlation=0.964; stationarity=0.00079; gradient diff=0.00042; Hessian diff=0.00032",
       "gate": "robustness_and_estimator_checks",
       "gate_id": "G06",
-      "status": "not_evaluable"
+      "status": "passed"
     },
     {
-      "evidence": "mean delta=0.0000; 90% upper=0.0000",
+      "evidence": "mean delta=-0.0509; 90% upper=-0.0327; episodes=18",
       "gate": "nested_internal_validation",
       "gate_id": "G07",
-      "status": "failed"
+      "status": "passed"
     },
     {
-      "evidence": "failed research artifact",
+      "evidence": "usable scorer",
       "gate": "publication",
       "gate_id": "G08",
-      "status": "failed"
+      "status": "passed"
     }
   ],
   "job_groups": [
@@ -2269,328 +2300,765 @@
       ]
     }
   ],
-  "manifest_sha256": "fa8d28b3a2c0a641b626fc7b3bd8708488505b1cdc7956b23bc050bf3b0430ec",
+  "manifest_sha256": "a439bb8461d9571a8f0bfcdf478fb5feb5c23e42ec869aba16dda37779a3b744",
   "model_id": "model_v1",
   "nested_validation": {
-    "bootstrap_upper_bound": 0.0,
+    "bootstrap_upper_bound": -0.032744636966776264,
     "confidence_level": 0.9,
-    "developments": 23,
-    "mean_delta_loss": 0.0
+    "episodes": 18,
+    "mean_delta_loss": -0.050934138506068684
   },
   "nuisance_features": [
     "log_active_sales_12m",
     "log_built_area_ha"
   ],
-  "portable_features": [],
+  "portable_features": [
+    "accessibility_services_scaled",
+    "travel_time_city_center_scaled",
+    "travel_time_nearest_crossing_scaled",
+    "access_is_restricted"
+  ],
   "reference_neighborhoods": [
     {
-      "neighborhood": "angeles de puebla"
+      "access_is_restricted": 0,
+      "accessibility_services_scaled": 3.743965391101845,
+      "neighborhood": "angeles de puebla",
+      "travel_time_city_center_scaled": 5.2050653012103565,
+      "travel_time_nearest_crossing_scaled": 4.320585231080122
     },
     {
-      "neighborhood": "bonaterra residencial"
+      "access_is_restricted": 1,
+      "accessibility_services_scaled": 1.235798907436229,
+      "neighborhood": "bonaterra residencial",
+      "travel_time_city_center_scaled": 4.232676188843377,
+      "travel_time_nearest_crossing_scaled": 3.0372197280218507
     },
     {
-      "neighborhood": "bosques del sol"
+      "access_is_restricted": 1,
+      "accessibility_services_scaled": 3.5296061053992527,
+      "neighborhood": "bosques del sol",
+      "travel_time_city_center_scaled": 3.2853316210700516,
+      "travel_time_nearest_crossing_scaled": 1.6566952755913134
     },
     {
-      "neighborhood": "bugambilias"
+      "access_is_restricted": 0,
+      "accessibility_services_scaled": 6.245178074350051,
+      "neighborhood": "bugambilias",
+      "travel_time_city_center_scaled": 3.834788384213417,
+      "travel_time_nearest_crossing_scaled": 2.639331923391891
     },
     {
-      "neighborhood": "camino del sur"
+      "access_is_restricted": 1,
+      "accessibility_services_scaled": 3.130136867215838,
+      "neighborhood": "camino del sur",
+      "travel_time_city_center_scaled": 3.063359641361563,
+      "travel_time_nearest_crossing_scaled": 3.5427185234003775
     },
     {
-      "neighborhood": "camino viejo"
+      "access_is_restricted": 1,
+      "accessibility_services_scaled": 6.089818967451071,
+      "neighborhood": "camino viejo",
+      "travel_time_city_center_scaled": 1.6439190581030405,
+      "travel_time_nearest_crossing_scaled": 1.950397408351886
     },
     {
-      "neighborhood": "cerrada santo domingo"
+      "access_is_restricted": 1,
+      "accessibility_services_scaled": 2.3325636885794543,
+      "neighborhood": "cerrada santo domingo",
+      "travel_time_city_center_scaled": 2.575292648367705,
+      "travel_time_nearest_crossing_scaled": 1.871654325312137
     },
     {
-      "neighborhood": "condominio villanova"
+      "access_is_restricted": 1,
+      "accessibility_services_scaled": 7.219610968091442,
+      "neighborhood": "condominio villanova",
+      "travel_time_city_center_scaled": 1.6329658623148662,
+      "travel_time_nearest_crossing_scaled": 1.9394442125637121
     },
     {
-      "neighborhood": "coral maya"
+      "access_is_restricted": 1,
+      "accessibility_services_scaled": 5.910439594642874,
+      "neighborhood": "coral maya",
+      "travel_time_city_center_scaled": 3.3121018183392534,
+      "travel_time_nearest_crossing_scaled": 1.2929964865223014
     },
     {
-      "neighborhood": "desarrollo habitacional residencial natura"
+      "access_is_restricted": 1,
+      "accessibility_services_scaled": 2.914988169287486,
+      "neighborhood": "desarrollo habitacional residencial natura",
+      "travel_time_city_center_scaled": 4.287409751970979,
+      "travel_time_nearest_crossing_scaled": 2.991020481473505
     },
     {
-      "neighborhood": "ejido orizaba"
+      "access_is_restricted": 0,
+      "accessibility_services_scaled": 3.9287322705291152,
+      "neighborhood": "ejido orizaba",
+      "travel_time_city_center_scaled": 1.5124074357908084,
+      "travel_time_nearest_crossing_scaled": 1.6420261403369907
     },
     {
-      "neighborhood": "el campanario"
+      "access_is_restricted": 0,
+      "accessibility_services_scaled": 5.512265116980993,
+      "neighborhood": "el campanario",
+      "travel_time_city_center_scaled": 1.694258623694352,
+      "travel_time_nearest_crossing_scaled": 2.0007369739431975
     },
     {
-      "neighborhood": "foresta residencial"
+      "access_is_restricted": 1,
+      "accessibility_services_scaled": 4.924968147015903,
+      "neighborhood": "foresta residencial",
+      "travel_time_city_center_scaled": 3.740637828659359,
+      "travel_time_nearest_crossing_scaled": 4.271615795346237
     },
     {
-      "neighborhood": "gran hacienda"
+      "access_is_restricted": 0,
+      "accessibility_services_scaled": 5.507590331206394,
+      "neighborhood": "gran hacienda",
+      "travel_time_city_center_scaled": 2.126448628929919,
+      "travel_time_nearest_crossing_scaled": 2.432926979178765
     },
     {
-      "neighborhood": "hacienda de castilla"
+      "access_is_restricted": 0,
+      "accessibility_services_scaled": 2.7983950925533434,
+      "neighborhood": "hacienda de castilla",
+      "travel_time_city_center_scaled": 3.125065405305238,
+      "travel_time_nearest_crossing_scaled": 3.4315437555540838
     },
     {
-      "neighborhood": "hacienda de las torres"
+      "access_is_restricted": 0,
+      "accessibility_services_scaled": 1.1136161840462049,
+      "neighborhood": "hacienda de las torres",
+      "travel_time_city_center_scaled": 3.163684936744724,
+      "travel_time_nearest_crossing_scaled": 3.375851444877893
     },
     {
-      "neighborhood": "hacienda del bosque"
+      "access_is_restricted": 0,
+      "accessibility_services_scaled": 3.674045421631269,
+      "neighborhood": "hacienda del bosque",
+      "travel_time_city_center_scaled": 2.420511973110081,
+      "travel_time_nearest_crossing_scaled": 2.7269903233589265
     },
     {
-      "neighborhood": "hacienda del rio"
+      "access_is_restricted": 0,
+      "accessibility_services_scaled": 5.601363716452628,
+      "neighborhood": "hacienda del rio",
+      "travel_time_city_center_scaled": 3.6774725188201502,
+      "travel_time_nearest_crossing_scaled": 2.3810832483226765
     },
     {
-      "neighborhood": "hacienda del sol"
+      "access_is_restricted": 0,
+      "accessibility_services_scaled": 3.118905156755938,
+      "neighborhood": "hacienda del sol",
+      "travel_time_city_center_scaled": 4.39639269121415,
+      "travel_time_nearest_crossing_scaled": 3.2009362303926245
     },
     {
-      "neighborhood": "hacienda dorada"
+      "access_is_restricted": 0,
+      "accessibility_services_scaled": 4.55993535150774,
+      "neighborhood": "hacienda dorada",
+      "travel_time_city_center_scaled": 3.0603432188149564,
+      "travel_time_nearest_crossing_scaled": 1.4831291730149732
     },
     {
-      "neighborhood": "hacienda real"
+      "access_is_restricted": 0,
+      "accessibility_services_scaled": 6.3985398462260035,
+      "neighborhood": "hacienda real",
+      "travel_time_city_center_scaled": 1.6661346574506144,
+      "travel_time_nearest_crossing_scaled": 1.97261300769946
     },
     {
-      "neighborhood": "huertas del colorado"
+      "access_is_restricted": 0,
+      "accessibility_services_scaled": 5.493948030999013,
+      "neighborhood": "huertas del colorado",
+      "travel_time_city_center_scaled": 4.111959531448386,
+      "travel_time_nearest_crossing_scaled": 3.9967044914215304
     },
     {
-      "neighborhood": "jardines de la arboleda"
+      "access_is_restricted": 0,
+      "accessibility_services_scaled": 5.217891695415089,
+      "neighborhood": "jardines de la arboleda",
+      "travel_time_city_center_scaled": 2.915521199028532,
+      "travel_time_nearest_crossing_scaled": 2.514119497535788
     },
     {
-      "neighborhood": "jardines del lago"
+      "access_is_restricted": 0,
+      "accessibility_services_scaled": 7.2181071934865075,
+      "neighborhood": "jardines del lago",
+      "travel_time_city_center_scaled": 1.6084138440587665,
+      "travel_time_nearest_crossing_scaled": 1.914892194307612
     },
     {
-      "neighborhood": "juventud deportiva 2000"
+      "access_is_restricted": 0,
+      "accessibility_services_scaled": 6.078626427170956,
+      "neighborhood": "juventud deportiva 2000",
+      "travel_time_city_center_scaled": 2.2851137171284615,
+      "travel_time_nearest_crossing_scaled": 2.591592067377307
     },
     {
-      "neighborhood": "la condesa seccion atares"
+      "access_is_restricted": 1,
+      "accessibility_services_scaled": 3.1327583020898184,
+      "neighborhood": "la condesa seccion atares",
+      "travel_time_city_center_scaled": 4.883263323772603,
+      "travel_time_nearest_crossing_scaled": 3.503994204660992
     },
     {
-      "neighborhood": "la condesa seccion baena"
+      "access_is_restricted": 1,
+      "accessibility_services_scaled": 3.9084916285669955,
+      "neighborhood": "la condesa seccion baena",
+      "travel_time_city_center_scaled": 5.377654957556005,
+      "travel_time_nearest_crossing_scaled": 3.8028135774664578
     },
     {
-      "neighborhood": "la condesa seccion baviera"
+      "access_is_restricted": 1,
+      "accessibility_services_scaled": 2.8644353769428132,
+      "neighborhood": "la condesa seccion baviera",
+      "travel_time_city_center_scaled": 5.288286780528066,
+      "travel_time_nearest_crossing_scaled": 4.057408639742264
     },
     {
-      "neighborhood": "la condesa seccion benavente"
+      "access_is_restricted": 1,
+      "accessibility_services_scaled": 1.829945084086724,
+      "neighborhood": "la condesa seccion benavente",
+      "travel_time_city_center_scaled": 5.603709823885273,
+      "travel_time_nearest_crossing_scaled": 4.0540066333359155
     },
     {
-      "neighborhood": "la condesa seccion fontalba"
+      "access_is_restricted": 1,
+      "accessibility_services_scaled": 1.2370117164299588,
+      "neighborhood": "la condesa seccion fontalba",
+      "travel_time_city_center_scaled": 4.9046288606776605,
+      "travel_time_nearest_crossing_scaled": 3.7091723998561346
     },
     {
-      "neighborhood": "la condesa seccion galvez"
+      "access_is_restricted": 1,
+      "accessibility_services_scaled": 0.6301810801521792,
+      "neighborhood": "la condesa seccion galvez",
+      "travel_time_city_center_scaled": 5.649894423697417,
+      "travel_time_nearest_crossing_scaled": 4.385326368715423
     },
     {
-      "neighborhood": "la condesa seccion gante"
+      "access_is_restricted": 1,
+      "accessibility_services_scaled": 1.3238790250185484,
+      "neighborhood": "la condesa seccion gante",
+      "travel_time_city_center_scaled": 5.388562025178498,
+      "travel_time_nearest_crossing_scaled": 4.046583255977009
     },
     {
-      "neighborhood": "la condesa seccion gerona"
+      "access_is_restricted": 1,
+      "accessibility_services_scaled": 2.6186829612768356,
+      "neighborhood": "la condesa seccion gerona",
+      "travel_time_city_center_scaled": 5.536462323521156,
+      "travel_time_nearest_crossing_scaled": 4.0897606241401965
     },
     {
-      "neighborhood": "la condesa seccion ibea"
+      "access_is_restricted": 1,
+      "accessibility_services_scaled": 0.042477605416499996,
+      "neighborhood": "la condesa seccion ibea",
+      "travel_time_city_center_scaled": 5.812274015474738,
+      "travel_time_nearest_crossing_scaled": 4.397309851165017
     },
     {
-      "neighborhood": "la condesa seccion leganes"
+      "access_is_restricted": 1,
+      "accessibility_services_scaled": 2.1381041807199628,
+      "neighborhood": "la condesa seccion leganes",
+      "travel_time_city_center_scaled": 5.496820755310723,
+      "travel_time_nearest_crossing_scaled": 4.117551636199113
     },
     {
-      "neighborhood": "la condesa seccion mayorga"
+      "access_is_restricted": 0,
+      "accessibility_services_scaled": 4.856133409897154,
+      "neighborhood": "la condesa seccion mayorga",
+      "travel_time_city_center_scaled": 5.339895437668621,
+      "travel_time_nearest_crossing_scaled": 3.6436856058869416
     },
     {
-      "neighborhood": "la condesa seccion oleaga"
+      "access_is_restricted": 0,
+      "accessibility_services_scaled": 2.9455459723778574,
+      "neighborhood": "la condesa seccion oleaga",
+      "travel_time_city_center_scaled": 5.399209890435859,
+      "travel_time_nearest_crossing_scaled": 3.7030000586541796
     },
     {
-      "neighborhood": "la condesa seccion oliveto"
+      "access_is_restricted": 1,
+      "accessibility_services_scaled": 1.817718327015381,
+      "neighborhood": "la condesa seccion oliveto",
+      "travel_time_city_center_scaled": 5.573886510135148,
+      "travel_time_nearest_crossing_scaled": 4.194617391023536
     },
     {
-      "neighborhood": "la condesa seccion velayos"
+      "access_is_restricted": 1,
+      "accessibility_services_scaled": 0.3097954610570093,
+      "neighborhood": "la condesa seccion velayos",
+      "travel_time_city_center_scaled": 5.62420958093514,
+      "travel_time_nearest_crossing_scaled": 4.359641525953147
     },
     {
-      "neighborhood": "la condesa seccion villar"
+      "access_is_restricted": 1,
+      "accessibility_services_scaled": 0.6354761591712595,
+      "neighborhood": "la condesa seccion villar",
+      "travel_time_city_center_scaled": 5.7495815781025605,
+      "travel_time_nearest_crossing_scaled": 4.485013523120568
     },
     {
-      "neighborhood": "lago de xochimilco"
+      "access_is_restricted": 0,
+      "accessibility_services_scaled": 8.0031808371236,
+      "neighborhood": "lago de xochimilco",
+      "travel_time_city_center_scaled": 2.1247582022337044,
+      "travel_time_nearest_crossing_scaled": 2.4312365524825497
     },
     {
-      "neighborhood": "las garzas"
+      "access_is_restricted": 1,
+      "accessibility_services_scaled": 5.178030756897797,
+      "neighborhood": "las garzas",
+      "travel_time_city_center_scaled": 1.964643358256344,
+      "travel_time_nearest_crossing_scaled": 0.7920156659999086
     },
     {
-      "neighborhood": "las misiones"
+      "access_is_restricted": 0,
+      "accessibility_services_scaled": 5.217891695415089,
+      "neighborhood": "las misiones",
+      "travel_time_city_center_scaled": 2.9381914038043875,
+      "travel_time_nearest_crossing_scaled": 2.5388921541570655
     },
     {
-      "neighborhood": "los encinos"
+      "access_is_restricted": 0,
+      "accessibility_services_scaled": 5.5174513080212995,
+      "neighborhood": "los encinos",
+      "travel_time_city_center_scaled": 3.979076154843148,
+      "travel_time_nearest_crossing_scaled": 3.8182173368185386
     },
     {
-      "neighborhood": "los prados residencial"
+      "access_is_restricted": 0,
+      "accessibility_services_scaled": 5.217891695415089,
+      "neighborhood": "los prados residencial",
+      "travel_time_city_center_scaled": 3.115100657438229,
+      "travel_time_nearest_crossing_scaled": 2.561050476695
     },
     {
-      "neighborhood": "mayakhan residencial"
+      "access_is_restricted": 1,
+      "accessibility_services_scaled": 2.559662653199475,
+      "neighborhood": "mayakhan residencial",
+      "travel_time_city_center_scaled": 3.2963074922620192,
+      "travel_time_nearest_crossing_scaled": 1.6676711467832814
     },
     {
-      "neighborhood": "mayos"
+      "access_is_restricted": 0,
+      "accessibility_services_scaled": 4.982723802553772,
+      "neighborhood": "mayos",
+      "travel_time_city_center_scaled": 1.5975463630320368,
+      "travel_time_nearest_crossing_scaled": 1.727165067578219
     },
     {
-      "neighborhood": "mision de puebla"
+      "access_is_restricted": 0,
+      "accessibility_services_scaled": 1.2421848124216357,
+      "neighborhood": "mision de puebla",
+      "travel_time_city_center_scaled": 5.28179553602964,
+      "travel_time_nearest_crossing_scaled": 4.397315465899407
     },
     {
-      "neighborhood": "mision del angel"
+      "access_is_restricted": 0,
+      "accessibility_services_scaled": 3.516007126716128,
+      "neighborhood": "mision del angel",
+      "travel_time_city_center_scaled": 3.3118234408019696,
+      "travel_time_nearest_crossing_scaled": 3.830997906986654
     },
     {
-      "neighborhood": "mision santo domingo ampliacion"
+      "access_is_restricted": 1,
+      "accessibility_services_scaled": 3.1181812334808643,
+      "neighborhood": "mision santo domingo ampliacion",
+      "travel_time_city_center_scaled": 2.7043271903978066,
+      "travel_time_nearest_crossing_scaled": 2.0587232725559677
     },
     {
-      "neighborhood": "mision virreyes"
+      "access_is_restricted": 0,
+      "accessibility_services_scaled": 5.031761069612117,
+      "neighborhood": "mision virreyes",
+      "travel_time_city_center_scaled": 2.1186837342225853,
+      "travel_time_nearest_crossing_scaled": 2.2802357494144867
     },
     {
-      "neighborhood": "nacionalista"
+      "access_is_restricted": 0,
+      "accessibility_services_scaled": 5.241830958667473,
+      "neighborhood": "nacionalista",
+      "travel_time_city_center_scaled": 1.7305831027010246,
+      "travel_time_nearest_crossing_scaled": 1.870572309400286
     },
     {
-      "neighborhood": "pacifica residencial"
+      "access_is_restricted": 1,
+      "accessibility_services_scaled": 4.148524688330803,
+      "neighborhood": "pacifica residencial",
+      "travel_time_city_center_scaled": 2.199388638649588,
+      "travel_time_nearest_crossing_scaled": 2.505866988898433
     },
     {
-      "neighborhood": "parajes de puebla"
+      "access_is_restricted": 0,
+      "accessibility_services_scaled": 2.6165599553775354,
+      "neighborhood": "parajes de puebla",
+      "travel_time_city_center_scaled": 5.599703740741602,
+      "travel_time_nearest_crossing_scaled": 4.813348388649314
     },
     {
-      "neighborhood": "parajes de puebla segunda seccion"
+      "access_is_restricted": 0,
+      "accessibility_services_scaled": 1.004491299592352,
+      "neighborhood": "parajes de puebla segunda seccion",
+      "travel_time_city_center_scaled": 5.965030024360106,
+      "travel_time_nearest_crossing_scaled": 5.0805499542298715
     },
     {
-      "neighborhood": "paseos de xochimilco"
+      "access_is_restricted": 0,
+      "accessibility_services_scaled": 8.277103498783239,
+      "neighborhood": "paseos de xochimilco",
+      "travel_time_city_center_scaled": 2.087794540260749,
+      "travel_time_nearest_crossing_scaled": 2.394272890509595
     },
     {
-      "neighborhood": "quinta granada"
+      "access_is_restricted": 1,
+      "accessibility_services_scaled": 0.9493851783327015,
+      "neighborhood": "quinta granada",
+      "travel_time_city_center_scaled": 3.480395224227611,
+      "travel_time_nearest_crossing_scaled": 3.786873574476457
     },
     {
-      "neighborhood": "residencial barcelona segunda seccion"
+      "access_is_restricted": 1,
+      "accessibility_services_scaled": 4.166439118768275,
+      "neighborhood": "residencial barcelona segunda seccion",
+      "travel_time_city_center_scaled": 2.2140087835612974,
+      "travel_time_nearest_crossing_scaled": 2.520487133810143
     },
     {
-      "neighborhood": "residencial barcelona tercera seccion"
+      "access_is_restricted": 1,
+      "accessibility_services_scaled": 4.296242317689193,
+      "neighborhood": "residencial barcelona tercera seccion",
+      "travel_time_city_center_scaled": 2.184129054522214,
+      "travel_time_nearest_crossing_scaled": 2.490607404771059
     },
     {
-      "neighborhood": "residencial gran venecia"
+      "access_is_restricted": 1,
+      "accessibility_services_scaled": 3.993008684291961,
+      "neighborhood": "residencial gran venecia",
+      "travel_time_city_center_scaled": 2.550109343848918,
+      "travel_time_nearest_crossing_scaled": 2.8565876940977635
     },
     {
-      "neighborhood": "residencial palermo"
+      "access_is_restricted": 1,
+      "accessibility_services_scaled": 0.005246314829723122,
+      "neighborhood": "residencial palermo",
+      "travel_time_city_center_scaled": 3.7394099795520925,
+      "travel_time_nearest_crossing_scaled": 4.045888329800938
     },
     {
-      "neighborhood": "residencial santa barbara"
+      "access_is_restricted": 0,
+      "accessibility_services_scaled": 7.43810172213879,
+      "neighborhood": "residencial santa barbara",
+      "travel_time_city_center_scaled": 1.3280423377456563,
+      "travel_time_nearest_crossing_scaled": 1.4865081150973958
     },
     {
-      "neighborhood": "residencial sevilla segunda seccion"
+      "access_is_restricted": 1,
+      "accessibility_services_scaled": 9.778745867172924,
+      "neighborhood": "residencial sevilla segunda seccion",
+      "travel_time_city_center_scaled": 3.976872885919899,
+      "travel_time_nearest_crossing_scaled": 2.4642015968303967
     },
     {
-      "neighborhood": "rincones de puebla"
+      "access_is_restricted": 0,
+      "accessibility_services_scaled": 1.574650679430442,
+      "neighborhood": "rincones de puebla",
+      "travel_time_city_center_scaled": 5.557142510743273,
+      "travel_time_nearest_crossing_scaled": 4.672662440613038
     },
     {
-      "neighborhood": "santa veronica"
+      "access_is_restricted": 1,
+      "accessibility_services_scaled": 5.109791921990778,
+      "neighborhood": "santa veronica",
+      "travel_time_city_center_scaled": 2.7351719620271395,
+      "travel_time_nearest_crossing_scaled": 2.639717977332704
     },
     {
-      "neighborhood": "segovia residencial"
+      "access_is_restricted": 1,
+      "accessibility_services_scaled": 7.984053310853809,
+      "neighborhood": "segovia residencial",
+      "travel_time_city_center_scaled": 3.244204304411927,
+      "travel_time_nearest_crossing_scaled": 1.1472448543017137
     },
     {
-      "neighborhood": "sol de puebla"
+      "access_is_restricted": 0,
+      "accessibility_services_scaled": 3.2627222078428524,
+      "neighborhood": "sol de puebla",
+      "travel_time_city_center_scaled": 4.861507664822961,
+      "travel_time_nearest_crossing_scaled": 4.356656135890147
     },
     {
-      "neighborhood": "terrazas del sol"
+      "access_is_restricted": 1,
+      "accessibility_services_scaled": 5.754983042087882,
+      "neighborhood": "terrazas del sol",
+      "travel_time_city_center_scaled": 2.6700497077243908,
+      "travel_time_nearest_crossing_scaled": 2.976528057973236
     },
     {
-      "neighborhood": "terrazas del valle"
+      "access_is_restricted": 1,
+      "accessibility_services_scaled": 4.260604965226146,
+      "neighborhood": "terrazas del valle",
+      "travel_time_city_center_scaled": 3.2455885395515076,
+      "travel_time_nearest_crossing_scaled": 1.3607852428455018
     },
     {
-      "neighborhood": "valle de las misiones"
+      "access_is_restricted": 0,
+      "accessibility_services_scaled": 3.8368382037846347,
+      "neighborhood": "valle de las misiones",
+      "travel_time_city_center_scaled": 2.790663757843471,
+      "travel_time_nearest_crossing_scaled": 2.920282462389654
     },
     {
-      "neighborhood": "valle de los angeles"
+      "access_is_restricted": 0,
+      "accessibility_services_scaled": 5.021837194743117,
+      "neighborhood": "valle de los angeles",
+      "travel_time_city_center_scaled": 3.354096544739474,
+      "travel_time_nearest_crossing_scaled": 3.4837152492856562
     },
     {
-      "neighborhood": "valle de puebla cuarta seccion"
+      "access_is_restricted": 0,
+      "accessibility_services_scaled": 2.9185075602251036,
+      "neighborhood": "valle de puebla cuarta seccion",
+      "travel_time_city_center_scaled": 3.9575418400184423,
+      "travel_time_nearest_crossing_scaled": 3.6877705036729505
     },
     {
-      "neighborhood": "valle de puebla octava seccion"
+      "access_is_restricted": 0,
+      "accessibility_services_scaled": 1.1519553312531092,
+      "neighborhood": "valle de puebla octava seccion",
+      "travel_time_city_center_scaled": 5.046256000688823,
+      "travel_time_nearest_crossing_scaled": 4.681514443755913
     },
     {
-      "neighborhood": "valle de puebla quinta seccion"
+      "access_is_restricted": 0,
+      "accessibility_services_scaled": 2.8354594853402713,
+      "neighborhood": "valle de puebla quinta seccion",
+      "travel_time_city_center_scaled": 4.831023683022501,
+      "travel_time_nearest_crossing_scaled": 4.5612523466770085
     },
     {
-      "neighborhood": "valle de puebla segunda seccion"
+      "access_is_restricted": 0,
+      "accessibility_services_scaled": 4.388283786681546,
+      "neighborhood": "valle de puebla segunda seccion",
+      "travel_time_city_center_scaled": 4.528699264502811,
+      "travel_time_nearest_crossing_scaled": 4.258927928157318
     },
     {
-      "neighborhood": "valle de puebla septima seccion"
+      "access_is_restricted": 0,
+      "accessibility_services_scaled": 3.92238026079251,
+      "neighborhood": "valle de puebla septima seccion",
+      "travel_time_city_center_scaled": 5.2505798068193075,
+      "travel_time_nearest_crossing_scaled": 4.504666277862485
     },
     {
-      "neighborhood": "valle de puebla sexta seccion"
+      "access_is_restricted": 0,
+      "accessibility_services_scaled": 3.803405439134351,
+      "neighborhood": "valle de puebla sexta seccion",
+      "travel_time_city_center_scaled": 5.01886147863237,
+      "travel_time_nearest_crossing_scaled": 4.272947949675548
     },
     {
-      "neighborhood": "valle de puebla tercera seccion"
+      "access_is_restricted": 0,
+      "accessibility_services_scaled": 4.019454014191932,
+      "neighborhood": "valle de puebla tercera seccion",
+      "travel_time_city_center_scaled": 4.6530829677822,
+      "travel_time_nearest_crossing_scaled": 4.2142578188632145
     },
     {
-      "neighborhood": "valle del colorado"
+      "access_is_restricted": 0,
+      "accessibility_services_scaled": 5.8555010906530285,
+      "neighborhood": "valle del colorado",
+      "travel_time_city_center_scaled": 4.127382316496191,
+      "travel_time_nearest_crossing_scaled": 2.931925855674665
     },
     {
-      "neighborhood": "valle del progreso"
+      "access_is_restricted": 0,
+      "accessibility_services_scaled": 3.0223645569698587,
+      "neighborhood": "valle del progreso",
+      "travel_time_city_center_scaled": 3.6920917962922615,
+      "travel_time_nearest_crossing_scaled": 3.853643811484162
     },
     {
-      "neighborhood": "valle dorado"
+      "access_is_restricted": 0,
+      "accessibility_services_scaled": 5.942999236854427,
+      "neighborhood": "valle dorado",
+      "travel_time_city_center_scaled": 3.1672498837656335,
+      "travel_time_nearest_crossing_scaled": 2.4982411737625734
     },
     {
-      "neighborhood": "valle oriente"
+      "access_is_restricted": 0,
+      "accessibility_services_scaled": 5.648405827773848,
+      "neighborhood": "valle oriente",
+      "travel_time_city_center_scaled": 4.552285268597959,
+      "travel_time_nearest_crossing_scaled": 4.047433739665146
     },
     {
-      "neighborhood": "victoria residencial"
+      "access_is_restricted": 0,
+      "accessibility_services_scaled": 1.5657424073642279,
+      "neighborhood": "victoria residencial",
+      "travel_time_city_center_scaled": 4.562783273021201,
+      "travel_time_nearest_crossing_scaled": 3.2195290053533565
     },
     {
-      "neighborhood": "victoria residencial segunda seccion"
+      "access_is_restricted": 0,
+      "accessibility_services_scaled": 1.633352430966582,
+      "neighborhood": "victoria residencial segunda seccion",
+      "travel_time_city_center_scaled": 4.716238002955761,
+      "travel_time_nearest_crossing_scaled": 3.0674509805698205
     },
     {
-      "neighborhood": "villa de alarcon segunda etapa"
+      "access_is_restricted": 0,
+      "accessibility_services_scaled": 2.5549868951026222,
+      "neighborhood": "villa de alarcon segunda etapa",
+      "travel_time_city_center_scaled": 3.5872816453813385,
+      "travel_time_nearest_crossing_scaled": 3.7488336605732395
     },
     {
-      "neighborhood": "villa del campo"
+      "access_is_restricted": 0,
+      "accessibility_services_scaled": 3.1843308202882503,
+      "neighborhood": "villa del campo",
+      "travel_time_city_center_scaled": 1.8182370348247971,
+      "travel_time_nearest_crossing_scaled": 1.9478557393709792
     },
     {
-      "neighborhood": "villa del cedro residencial"
+      "access_is_restricted": 1,
+      "accessibility_services_scaled": 6.694701318543834,
+      "neighborhood": "villa del cedro residencial",
+      "travel_time_city_center_scaled": 3.80528454845767,
+      "travel_time_nearest_crossing_scaled": 2.508895277960196
     },
     {
-      "neighborhood": "villa del roble"
+      "access_is_restricted": 0,
+      "accessibility_services_scaled": 4.835991702288948,
+      "neighborhood": "villa del roble",
+      "travel_time_city_center_scaled": 4.348020438266193,
+      "travel_time_nearest_crossing_scaled": 3.112437146589837
     },
     {
-      "neighborhood": "villa las lomas"
+      "access_is_restricted": 0,
+      "accessibility_services_scaled": 1.8521387841323413,
+      "neighborhood": "villa las lomas",
+      "travel_time_city_center_scaled": 3.286453869592907,
+      "travel_time_nearest_crossing_scaled": 3.5929322198417526
     },
     {
-      "neighborhood": "villa lomas altas tercera etapa"
+      "access_is_restricted": 0,
+      "accessibility_services_scaled": 4.110928974820228,
+      "neighborhood": "villa lomas altas tercera etapa",
+      "travel_time_city_center_scaled": 3.3213701289170023,
+      "travel_time_nearest_crossing_scaled": 3.627848479165848
     },
     {
-      "neighborhood": "villa toledo"
+      "access_is_restricted": 1,
+      "accessibility_services_scaled": 2.3458972123162014,
+      "neighborhood": "villa toledo",
+      "travel_time_city_center_scaled": 4.113419272188825,
+      "travel_time_nearest_crossing_scaled": 2.8170300016913514
     },
     {
-      "neighborhood": "villanova"
+      "access_is_restricted": 0,
+      "accessibility_services_scaled": 6.244466334034975,
+      "neighborhood": "villanova",
+      "travel_time_city_center_scaled": 1.645591537951612,
+      "travel_time_nearest_crossing_scaled": 1.952069888200458
     },
     {
-      "neighborhood": "villas de la republica"
+      "access_is_restricted": 0,
+      "accessibility_services_scaled": 5.075303110942156,
+      "neighborhood": "villas de la republica",
+      "travel_time_city_center_scaled": 3.6703168356434634,
+      "travel_time_nearest_crossing_scaled": 2.474860374821937
     },
     {
-      "neighborhood": "vista del llano"
+      "access_is_restricted": 0,
+      "accessibility_services_scaled": 6.070382740428711,
+      "neighborhood": "vista del llano",
+      "travel_time_city_center_scaled": 3.0043430049771565,
+      "travel_time_nearest_crossing_scaled": 2.4039477918879197
     },
     {
-      "neighborhood": "vista del valle"
+      "access_is_restricted": 0,
+      "accessibility_services_scaled": 2.56691683794341,
+      "neighborhood": "vista del valle",
+      "travel_time_city_center_scaled": 3.1321181216639173,
+      "travel_time_nearest_crossing_scaled": 3.663096088350796
     }
   ],
-  "reference_profile": {},
+  "reference_profile": {
+    "access_is_restricted": 0.0,
+    "accessibility_services_scaled": 3.92238026079251,
+    "travel_time_city_center_scaled": 3.5872816453813385,
+    "travel_time_nearest_crossing_scaled": 3.0674509805698205
+  },
   "robust_covariance": {
     "feature_order": [
+      "accessibility_services_scaled",
+      "travel_time_city_center_scaled",
+      "travel_time_nearest_crossing_scaled",
+      "access_is_restricted",
       "log_active_sales_12m",
       "log_built_area_ha"
     ],
     "matrix": [
       [
-        3.937215933696153e-05,
-        4.077719259376056e-05
+        0.0001365536823799645,
+        -1.8222262016330266e-05,
+        0.00025540519960926293,
+        0.00012766459495890733,
+        1.083015408450409e-06,
+        -5.829240649540836e-05
       ],
       [
-        4.077719259376056e-05,
-        0.0002634979689666297
+        -1.822226201633017e-05,
+        0.0016168632427978158,
+        -0.0013326880292371598,
+        -0.0006807471546874096,
+        -0.00020500933164714207,
+        -9.134343004181112e-05
+      ],
+      [
+        0.0002554051996092631,
+        -0.0013326880292371588,
+        0.002074068960011666,
+        0.0011840929329937462,
+        3.6609825590746945e-05,
+        -8.010495721407702e-05
+      ],
+      [
+        0.0001276645949589075,
+        -0.0006807471546874098,
+        0.0011840929329937468,
+        0.0016039816756090747,
+        -5.7311553105200327e-05,
+        0.0003157539572777788
+      ],
+      [
+        1.0830154084503622e-06,
+        -0.00020500933164714226,
+        3.6609825590747284e-05,
+        -5.7311553105200225e-05,
+        9.819585031726231e-05,
+        4.023425660785773e-05
+      ],
+      [
+        -5.8292406495408464e-05,
+        -9.134343004181194e-05,
+        -8.01049572140764e-05,
+        0.00031575395727777923,
+        4.023425660785785e-05,
+        0.0004560655632743204
       ]
     ]
   },
   "schema_version": 1,
   "selected_core_id": "core_nonspatial",
-  "selected_spec_id": "supply_benchmark",
+  "selected_spec_id": "core_nonspatial",
   "spatial_support_wkt": "POLYGON ((1240258.1176411808 2334711.950588717, 1226608.3628980855 2337284.286702652, 1217756.1825937782 2340945.808166842, 1219398.3264430147 2345048.9308796646, 1219900.9627526086 2346101.7914303984, 1222294.735594044 2348180.956845702, 1235235.6429858136 2348530.225720899, 1237768.935076745 2345847.518780349, 1241503.967612338 2339779.769934784, 1241772.2418336268 2339214.205697917, 1240963.352385314 2336123.4141381024, 1240654.6671019867 2335444.0336713796, 1240258.1176411808 2334711.950588717))",
-  "status": "failed",
+  "standardized_reference_universe": "all observed neighborhoods with equal static exposure",
+  "status": "usable",
   "training_crs": "EPSG:6372",
-  "validation_label": "nested rolling launch validation; no untouched cohort"
+  "uncertainty_scope": "coefficient covariance only; entry-intercept calibration and data-generating uncertainty are excluded",
+  "validation_entry_intercept": 0.768237397220345,
+  "validation_label": "nested rolling candidate-vs-rest entry-episode validation; no untouched external cohort"
 }
