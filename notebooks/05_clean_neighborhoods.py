@@ -1,6 +1,6 @@
 import marimo
 
-__generated_with = "0.23.9"
+__generated_with = "0.23.14"
 app = marimo.App(width="medium")
 
 with app.setup:
@@ -59,10 +59,7 @@ def md_transactions():
 @app.cell
 def _(data_path):
     df_transactions_raw = pd.read_excel(
-        data_path
-        / "processing"
-        / "2"
-        / "Analytics - RPPC - Interés Social - 2020 a 2025.xlsx",
+        data_path / "initial" / "Analytics - RPPC - Interés Social - 2020 a 2025.xlsx",
         usecols=[
             "Fecha de operación",
             "Inmobiliaria",
@@ -172,7 +169,7 @@ def merge_and_concat(
 def _(data_path, df_transactions_clean):
     df_neighborhoods_raw = (
         gpd.read_file(
-            data_path / "initial" / "lim_cols_cp",
+            data_path / "initial" / "lim_cols_cp.zip",
             columns=["COLONIAS", "Col_Secc", "ACCESO", "geometry"],
         )
         .dropna(subset=["COLONIAS"])

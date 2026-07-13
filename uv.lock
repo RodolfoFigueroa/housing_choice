@@ -450,7 +450,7 @@ wheels = [
 
 [[package]]
 name = "biogeme"
-version = "3.3.3"
+version = "3.3.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "biogeme-optimization" },
@@ -474,9 +474,9 @@ dependencies = [
     { name = "tqdm" },
     { name = "tqdm-joblib" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/72/bc/e0d44875c434527717da22d9d5425ede9a22a5c1e584b0608eea3e0ee0a9/biogeme-3.3.3.tar.gz", hash = "sha256:4131f08b2e6eab1e3d413cdca76311cdcd682bc0033c6ff73607518d654fa6ad", size = 3034992, upload-time = "2026-06-17T16:27:27.013Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/07/b2/fa93cc5a8dd1212c022199e87c70e9288602e15f08462ceca04b144ce5c5/biogeme-3.3.2.tar.gz", hash = "sha256:04fd59c93fa3eafc4a3af229f31601727b9f76b9fe64792b5bbf84b6c9c87d7c", size = 2068895, upload-time = "2025-12-25T10:03:17.904Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/9f/c7/c2b799bdbf27f4b9417bf8fb4cf1d5d2f883434c32225a1cf35ad0236020/biogeme-3.3.3-py3-none-any.whl", hash = "sha256:a0606a1e4a7c4135bcadebec1e396220df0380592c5be73a242699808aea69af", size = 2980778, upload-time = "2026-06-17T16:27:24.81Z" },
+    { url = "https://files.pythonhosted.org/packages/9b/6f/449bd85daa543db11c72774f4dd1f02a9e793f5f14a25a1cd3f31e6d0b68/biogeme-3.3.2-py3-none-any.whl", hash = "sha256:c10a1b26c1d6417f474fd1e2cf3000e5f8850e6dc9c39a51ecef08ff76a66433", size = 1409530, upload-time = "2025-12-25T10:03:15.625Z" },
 ]
 
 [[package]]
@@ -2411,7 +2411,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "biogeme", specifier = ">=3.3.2" },
+    { name = "biogeme", specifier = "==3.3.2" },
     { name = "cfc-dagster-utils", git = "https://github.com/RodolfoFigueroa/cfc-dagster-utils" },
     { name = "contextily", specifier = ">=1.7.0" },
     { name = "cython", specifier = ">=3.2.4" },

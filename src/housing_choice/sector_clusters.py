@@ -82,7 +82,7 @@ SEMANTIC_SECTOR_CLUSTER_DEFINITIONS: tuple[
 
 
 def build_semantic_sector_cluster_configs(
-    diagnostics_dir: Path | str = Path("./data/processed"),
+    diagnostics_dir: Path | str = Path("./data/diagnostics"),
 ) -> tuple[SectorClusterConfig, ...]:
     diagnostics_path = Path(diagnostics_dir)
     return tuple(

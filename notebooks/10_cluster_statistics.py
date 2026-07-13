@@ -1,6 +1,6 @@
 import marimo
 
-__generated_with = "0.23.9"
+__generated_with = "0.23.14"
 app = marimo.App(width="medium")
 
 with app.setup:
@@ -45,7 +45,8 @@ def md_setup():
 def paths():
     data_path = Path(os.environ["DATA_PATH"])
     generated_path = data_path / "generated"
-    processed_path = data_path / "processed"
+    diagnostics_path = data_path / "diagnostics"
+    diagnostics_path.mkdir(exist_ok=True)
 
     neighborhoods_clean_path = generated_path / "neighborhoods_clean.gpkg"
     sector_cluster_feature_output_path = (
@@ -71,8 +72,8 @@ def paths():
         generated_path / "sector_cluster_threshold_audit.parquet"
     )
     return (
+        diagnostics_path,
         neighborhoods_clean_path,
-        processed_path,
         sector_cluster_config_summary_path,
         sector_cluster_feature_output_path,
         sector_cluster_grid_summary_path,
@@ -112,8 +113,8 @@ def clean_neighborhood_input(neighborhoods_clean_path):
 
 
 @app.cell
-def sector_cluster_configs(processed_path):
-    sector_cluster_configs = build_semantic_sector_cluster_configs(processed_path)
+def sector_cluster_configs(diagnostics_path):
+    sector_cluster_configs = build_semantic_sector_cluster_configs(diagnostics_path)
     sector_cluster_config_summary = pd.DataFrame(
         [
             {
