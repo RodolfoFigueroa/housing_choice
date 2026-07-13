@@ -158,6 +158,103 @@ def build_active_choice_set(
     )
 
 
+def build_trailing_choice_set(
+    transactions: pd.DataFrame,
+    n_alternatives: int,
+    *,
+    window_days: int = 365,
+    min_available_alternatives: int = 2,
+) -> ActiveChoiceSet:
+    """Build an outcome-history choice set without looking past each purchase.
+
+    An alternative is active when it has at least one strictly earlier purchase in
+    ``[purchase_date - window_days, purchase_date)``. Purchases recorded on the
+    focal date are deliberately excluded because the source data has no within-day
+    ordering. The observed choice is then forced available, matching how a proposed
+    development would be introduced into a deployment-time comparison set.
+    """
+    if window_days <= 0:
+        msg = "window_days must be positive"
+        raise ValueError(msg)
+    if min_available_alternatives < 2:
+        msg = "min_available_alternatives must be at least 2"
+        raise ValueError(msg)
+
+    required_columns = {"neighborhood_idx", "purchase_date"}
+    missing_columns = required_columns.difference(transactions.columns)
+    if missing_columns:
+        msg = f"transactions missing required columns: {sorted(missing_columns)}"
+        raise ValueError(msg)
+
+    choice_ids = transactions["neighborhood_idx"].astype(int).to_numpy()
+    if ((choice_ids < 0) | (choice_ids >= n_alternatives)).any():
+        msg = "transactions include neighborhood_idx values outside alternatives"
+        raise ValueError(msg)
+
+    purchase_days = (
+        pd.to_datetime(transactions["purchase_date"])
+        .to_numpy(dtype="datetime64[D]")
+        .astype("int64")
+    )
+    active_sales = np.zeros((len(transactions), n_alternatives), dtype=float)
+    for alternative_idx in range(n_alternatives):
+        alternative_days = np.sort(purchase_days[choice_ids == alternative_idx])
+        lower = np.searchsorted(
+            alternative_days,
+            purchase_days - window_days,
+            side="left",
+        )
+        upper = np.searchsorted(
+            alternative_days,
+            purchase_days,
+            side="left",
+        )
+        active_sales[:, alternative_idx] = upper - lower
+
+    availability = active_sales > 0
+    availability[np.arange(len(transactions)), choice_ids] = True
+    available_alternatives = availability.sum(axis=1)
+    keep_mask = available_alternatives >= min_available_alternatives
+
+    annotated_transactions = transactions.copy().assign(
+        available_alternatives=available_alternatives,
+    )
+    kept_transactions = annotated_transactions.loc[keep_mask].reset_index(drop=True)
+    dropped_transactions = annotated_transactions.loc[~keep_mask].reset_index(drop=True)
+    kept_counts = available_alternatives[keep_mask]
+    summary = pd.DataFrame(
+        [
+            {
+                "window_days": window_days,
+                "window_direction": "trailing",
+                "same_day_sales_included": False,
+                "input_transactions": len(transactions),
+                "kept_transactions": int(keep_mask.sum()),
+                "dropped_transactions": int((~keep_mask).sum()),
+                "drop_share": (
+                    float((~keep_mask).mean()) if len(transactions) else np.nan
+                ),
+                "min_available_alternatives": (
+                    int(kept_counts.min()) if len(kept_counts) else 0
+                ),
+                "median_available_alternatives": (
+                    float(np.median(kept_counts)) if len(kept_counts) else np.nan
+                ),
+                "max_available_alternatives": (
+                    int(kept_counts.max()) if len(kept_counts) else 0
+                ),
+            },
+        ],
+    )
+    return ActiveChoiceSet(
+        transactions=kept_transactions,
+        availability=availability[keep_mask],
+        active_sales=active_sales[keep_mask],
+        dropped_transactions=dropped_transactions,
+        summary=summary,
+    )
+
+
 def build_availability_choice_dataframe(  # noqa: PLR0913
     neighborhood_features: pd.DataFrame,
     transactions: pd.DataFrame,

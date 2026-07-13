@@ -1,0 +1,4 @@
+outer_year,inner_years,selected_core_id,selected_spec_id,extension_feature,outer_developments
+2023,"[2021, 2022]",core_nonspatial,supply_benchmark,,12
+2024,"[2021, 2022, 2023]",core_nonspatial,supply_benchmark,,8
+2025,"[2021, 2022, 2023, 2024]",core_nonspatial,supply_benchmark,,3

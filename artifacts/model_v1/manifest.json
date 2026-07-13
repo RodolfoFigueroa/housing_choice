@@ -1,0 +1,105 @@
+{
+  "configuration": {
+    "bytes": 1637,
+    "path": "/home/lain/Documents/housing_choice/config/model_v1.toml",
+    "sha256": "316c8da6bdbd20f3ec2e0b4ddc16ca230d2f3039c8aa2cf393633a7863c7346e"
+  },
+  "data": {
+    "neighborhood_features": {
+      "bytes": 315392,
+      "path": "/home/lain/Documents/housing_choice/data/generated/col_final.gpkg",
+      "sha256": "99095528c7ba1e3d74f0b86ef4d715640ccbb40fff3ab0f1c0fc7787a1a9b5ea"
+    },
+    "transactions": {
+      "bytes": 116511,
+      "path": "/home/lain/Documents/housing_choice/data/generated/transactions_final.parquet",
+      "sha256": "e82537760ce8165de5e285ea8852f7b4e5fbe7d27561673281575fd69bb883d3"
+    }
+  },
+  "environment": {
+    "biogeme": "3.3.2",
+    "geopandas": "1.1.4",
+    "marimo": "0.23.14",
+    "numpy": "2.4.6",
+    "pandas": "2.3.3"
+  },
+  "model_id": "model_v1",
+  "schema_version": 1,
+  "sources": [
+    {
+      "bytes": 3487,
+      "path": "/home/lain/Documents/housing_choice/src/housing_choice/modeling/__init__.py",
+      "sha256": "09c1a157955e8f072ab69ac4a4ee6139ff5f060a9a342e96ce3eec19a9aaea6a"
+    },
+    {
+      "bytes": 267,
+      "path": "/home/lain/Documents/housing_choice/src/housing_choice/modeling/_utils.py",
+      "sha256": "4802f16c67572746dce33a789a7b3f67527cf5015b4a5c6ff4a5dae64a286513"
+    },
+    {
+      "bytes": 16250,
+      "path": "/home/lain/Documents/housing_choice/src/housing_choice/modeling/availability.py",
+      "sha256": "345f3fd51b44d1b8714667ce6ae07f0fc5673bd6abf3d8c433ebc1dea8e03210"
+    },
+    {
+      "bytes": 5217,
+      "path": "/home/lain/Documents/housing_choice/src/housing_choice/modeling/choice_data.py",
+      "sha256": "5302e3c24815a13463de0fde6d7fa3df7964d4a8b325265f0007b9e56135e19d"
+    },
+    {
+      "bytes": 2443,
+      "path": "/home/lain/Documents/housing_choice/src/housing_choice/modeling/diagnostics.py",
+      "sha256": "a98c17a363b599c7c2c8b2e4b597d45b1c9c92d619be9838967f705ac490f107"
+    },
+    {
+      "bytes": 20462,
+      "path": "/home/lain/Documents/housing_choice/src/housing_choice/modeling/estimation.py",
+      "sha256": "24ab5860990ec9aa129e44f8134d7aa14d3990d8f5ff6983168e7a7478c9f25f"
+    },
+    {
+      "bytes": 13346,
+      "path": "/home/lain/Documents/housing_choice/src/housing_choice/modeling/features.py",
+      "sha256": "5f1e9c9a58ca9d324cb127dedb99987a52a35f230418e4291e23a71895d76611"
+    },
+    {
+      "bytes": 3218,
+      "path": "/home/lain/Documents/housing_choice/src/housing_choice/modeling/job_groups.py",
+      "sha256": "87139f590a074b578e6d4166bbd4bda588a5e956c4a7ca33eca2ef94815b59d7"
+    },
+    {
+      "bytes": 4897,
+      "path": "/home/lain/Documents/housing_choice/src/housing_choice/modeling/scenarios.py",
+      "sha256": "20742e078daeef7de46fe70a0864c9012e8f48a0a469fddeef6e15f4d03be205"
+    },
+    {
+      "bytes": 4702,
+      "path": "/home/lain/Documents/housing_choice/src/housing_choice/modeling/spatial_features.py",
+      "sha256": "fa6e18fdefdd2ad8696ce12bc1f48143f8045c912aa5cc3c6ce0c534315c2165"
+    },
+    {
+      "bytes": 6170,
+      "path": "/home/lain/Documents/housing_choice/src/housing_choice/modeling/specs.py",
+      "sha256": "d3b9c1e14118d17ac586a8c4e0a40fda92c20a9d09ddc48a0379b5903f67d0b5"
+    },
+    {
+      "bytes": 28613,
+      "path": "/home/lain/Documents/housing_choice/src/housing_choice/modeling/v1_analysis.py",
+      "sha256": "2b1c5fd12603b7ada27f15b2b7f8a3c00bd578f500607ae24c859e74883c8c53"
+    },
+    {
+      "bytes": 7627,
+      "path": "/home/lain/Documents/housing_choice/src/housing_choice/modeling/v1_config.py",
+      "sha256": "340ffca5081e40febe44bec318d36255ccfa947437184e474266f11ed15bc620"
+    },
+    {
+      "bytes": 40179,
+      "path": "/home/lain/Documents/housing_choice/src/housing_choice/modeling/v1_pipeline.py",
+      "sha256": "0779405dab7bd3e175327224daab10a1985194f5467b6a7890a2f2641f64f95f"
+    },
+    {
+      "bytes": 15005,
+      "path": "/home/lain/Documents/housing_choice/src/housing_choice/modeling/v1_scoring.py",
+      "sha256": "449ee712d6e3d972b992b013600299c99d699fbc74814e3067c2492cc3e40263"
+    }
+  ]
+}

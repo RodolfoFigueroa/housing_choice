@@ -1,0 +1,56 @@
+[
+  {
+    "evidence": "cold-start relative site utility",
+    "gate": "objective_contract",
+    "gate_id": "G00",
+    "status": "passed"
+  },
+  {
+    "evidence": "benchmark selected; no portable features to score",
+    "gate": "portable_feature_contract",
+    "gate_id": "G01",
+    "status": "not_evaluable"
+  },
+  {
+    "evidence": "8,137 matched transactions",
+    "gate": "trailing_choice_set",
+    "gate_id": "G02",
+    "status": "passed"
+  },
+  {
+    "evidence": "47 post-2020 launches",
+    "gate": "rolling_validation_contract",
+    "gate_id": "G03",
+    "status": "passed"
+  },
+  {
+    "evidence": "core_nonspatial",
+    "gate": "core_selection",
+    "gate_id": "G04",
+    "status": "passed"
+  },
+  {
+    "evidence": "no extension retained",
+    "gate": "extension_selection",
+    "gate_id": "G05",
+    "status": "passed"
+  },
+  {
+    "evidence": "portable rank stability is undefined for the benchmark",
+    "gate": "robustness_and_estimator_checks",
+    "gate_id": "G06",
+    "status": "not_evaluable"
+  },
+  {
+    "evidence": "mean delta=0.0000; 90% upper=0.0000",
+    "gate": "nested_internal_validation",
+    "gate_id": "G07",
+    "status": "failed"
+  },
+  {
+    "evidence": "failed research artifact",
+    "gate": "publication",
+    "gate_id": "G08",
+    "status": "failed"
+  }
+]

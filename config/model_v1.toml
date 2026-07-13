@@ -1,0 +1,62 @@
+[model]
+model_id = "model_v1"
+modeling_year_min = 2020
+modeling_year_max = 2025
+training_crs = "EPSG:6372"
+missing_value_sentinel = 99999
+seed = 20260712
+
+[choice_set]
+window_days = 365
+sensitivity_window_days = [180, 730]
+min_available_alternatives = 2
+same_day_sales_included = false
+chosen_forced_available = true
+
+[validation]
+rolling_years = [2021, 2022, 2023, 2024, 2025]
+outer_years = [2023, 2024, 2025]
+bootstrap_resamples = 5000
+confidence_level = 0.90
+minimum_rank_correlation = 0.80
+extension_sign_folds = 4
+one_standard_error_rule = true
+
+[features]
+nuisance = ["log_active_sales_12m", "log_built_area_ha"]
+nonspatial_core = [
+  "accessibility_services_scaled",
+  "travel_time_city_center_scaled",
+  "travel_time_nearest_crossing_scaled",
+  "access_is_restricted",
+]
+linear_spatial = ["centroid_east_km", "centroid_north_km"]
+quadratic_spatial = [
+  "centroid_east_km_sq",
+  "centroid_north_km_sq",
+  "centroid_east_x_north_km2",
+]
+cluster_extensions = [
+  "mfg_distance_nearest_cluster_km_scaled",
+  "log_mfg_jobs_within_2km",
+  "log_mfg_cluster_gravity_inv_sq",
+  "logistics_distance_nearest_cluster_km_scaled",
+  "log_logistics_jobs_within_2km",
+  "log_logistics_cluster_gravity_inv_sq",
+]
+
+[estimation]
+use_jit = false
+fast_max_iterations = 1000
+fast_function_tolerance = 1e-10
+fast_gradient_tolerance = 1e-6
+coefficient_relative_tolerance = 1e-3
+coefficient_absolute_tolerance = 1e-4
+log_likelihood_relative_tolerance = 1e-7
+log_likelihood_absolute_tolerance = 1e-3
+
+[outputs]
+artifact_directory = "artifacts/model_v1"
+documentation_directory = "docs/model-v1/generated"
+figure_directory = "artifacts/model_v1/figures"
+

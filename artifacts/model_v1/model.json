@@ -1,0 +1,2596 @@
+{
+  "centroid_origin": {
+    "x": 1236126.2064525995,
+    "y": 2340664.8877777653
+  },
+  "coefficients": {
+    "log_active_sales_12m": 0.7209824697977752,
+    "log_built_area_ha": -0.3268696790046486
+  },
+  "confidence_level": 0.9,
+  "extension_feature": null,
+  "feature_catalog": [
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "name_detail"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "name"
+    },
+    {
+      "eligible": true,
+      "model_column": "access_is_restricted",
+      "role": "control",
+      "scale_denominator": 1.0,
+      "source_column": "access"
+    },
+    {
+      "eligible": true,
+      "model_column": "jobs_all_10_2025_scaled",
+      "role": "job_screen",
+      "scale_denominator": 20000.0,
+      "source_column": "jobs_all_10_2025"
+    },
+    {
+      "eligible": true,
+      "model_column": "jobs_all_20_2025_scaled",
+      "role": "job_screen",
+      "scale_denominator": 50000.0,
+      "source_column": "jobs_all_20_2025"
+    },
+    {
+      "eligible": true,
+      "model_column": "jobs_manufacture_10_2025_scaled",
+      "role": "job_screen",
+      "scale_denominator": 5000.0,
+      "source_column": "jobs_manufacture_10_2025"
+    },
+    {
+      "eligible": true,
+      "model_column": "jobs_manufacture_20_2025_scaled",
+      "role": "job_screen",
+      "scale_denominator": 10000.0,
+      "source_column": "jobs_manufacture_20_2025"
+    },
+    {
+      "eligible": true,
+      "model_column": "jobs_construction_10_2025_scaled",
+      "role": "job_screen",
+      "scale_denominator": 500.0,
+      "source_column": "jobs_construction_10_2025"
+    },
+    {
+      "eligible": true,
+      "model_column": "jobs_construction_20_2025_scaled",
+      "role": "job_screen",
+      "scale_denominator": 1000.0,
+      "source_column": "jobs_construction_20_2025"
+    },
+    {
+      "eligible": true,
+      "model_column": "jobs_logistics_10_2025_scaled",
+      "role": "job_screen",
+      "scale_denominator": 1000.0,
+      "source_column": "jobs_logistics_10_2025"
+    },
+    {
+      "eligible": true,
+      "model_column": "jobs_logistics_20_2025_scaled",
+      "role": "job_screen",
+      "scale_denominator": 2000.0,
+      "source_column": "jobs_logistics_20_2025"
+    },
+    {
+      "eligible": true,
+      "model_column": "jobs_commerce_10_2025_scaled",
+      "role": "job_screen",
+      "scale_denominator": 5000.0,
+      "source_column": "jobs_commerce_10_2025"
+    },
+    {
+      "eligible": true,
+      "model_column": "jobs_commerce_20_2025_scaled",
+      "role": "job_screen",
+      "scale_denominator": 10000.0,
+      "source_column": "jobs_commerce_20_2025"
+    },
+    {
+      "eligible": true,
+      "model_column": "jobs_business_services_10_2025_scaled",
+      "role": "job_screen",
+      "scale_denominator": 2000.0,
+      "source_column": "jobs_business_services_10_2025"
+    },
+    {
+      "eligible": true,
+      "model_column": "jobs_business_services_20_2025_scaled",
+      "role": "job_screen",
+      "scale_denominator": 5000.0,
+      "source_column": "jobs_business_services_20_2025"
+    },
+    {
+      "eligible": true,
+      "model_column": "jobs_care_education_health_10_2025_scaled",
+      "role": "job_screen",
+      "scale_denominator": 5000.0,
+      "source_column": "jobs_care_education_health_10_2025"
+    },
+    {
+      "eligible": true,
+      "model_column": "jobs_care_education_health_20_2025_scaled",
+      "role": "job_screen",
+      "scale_denominator": 5000.0,
+      "source_column": "jobs_care_education_health_20_2025"
+    },
+    {
+      "eligible": true,
+      "model_column": "jobs_local_services_10_2025_scaled",
+      "role": "job_screen",
+      "scale_denominator": 5000.0,
+      "source_column": "jobs_local_services_10_2025"
+    },
+    {
+      "eligible": true,
+      "model_column": "jobs_local_services_20_2025_scaled",
+      "role": "job_screen",
+      "scale_denominator": 10000.0,
+      "source_column": "jobs_local_services_20_2025"
+    },
+    {
+      "eligible": false,
+      "model_column": "jobs_public_admin_10_2025_scaled",
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "jobs_public_admin_10_2025"
+    },
+    {
+      "eligible": false,
+      "model_column": "jobs_public_admin_20_2025_scaled",
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "jobs_public_admin_20_2025"
+    },
+    {
+      "eligible": true,
+      "model_column": "travel_time_city_center_scaled",
+      "role": "control",
+      "scale_denominator": 200.0,
+      "source_column": "travel_time_city_center"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "helper",
+      "scale_denominator": null,
+      "source_column": "travel_time_crossing_west"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "helper",
+      "scale_denominator": null,
+      "source_column": "travel_time_crossing_east"
+    },
+    {
+      "eligible": true,
+      "model_column": "accessibility_services_scaled",
+      "role": "control",
+      "scale_denominator": 0.05,
+      "source_column": "accessibility_services"
+    },
+    {
+      "eligible": true,
+      "model_column": "log_built_area_ha",
+      "role": "transaction_varying",
+      "scale_denominator": null,
+      "source_column": "built_area_2020"
+    },
+    {
+      "eligible": true,
+      "model_column": "log_built_area_ha",
+      "role": "transaction_varying",
+      "scale_denominator": null,
+      "source_column": "built_area_2021"
+    },
+    {
+      "eligible": true,
+      "model_column": "log_built_area_ha",
+      "role": "transaction_varying",
+      "scale_denominator": null,
+      "source_column": "built_area_2022"
+    },
+    {
+      "eligible": true,
+      "model_column": "log_built_area_ha",
+      "role": "transaction_varying",
+      "scale_denominator": null,
+      "source_column": "built_area_2023"
+    },
+    {
+      "eligible": true,
+      "model_column": "log_built_area_ha",
+      "role": "transaction_varying",
+      "scale_denominator": null,
+      "source_column": "built_area_2024"
+    },
+    {
+      "eligible": true,
+      "model_column": "log_built_area_ha",
+      "role": "transaction_varying",
+      "scale_denominator": null,
+      "source_column": "built_area_2025"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "available_not_screened",
+      "scale_denominator": null,
+      "source_column": "nearest_mfg_cluster_id"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "available_not_screened",
+      "scale_denominator": null,
+      "source_column": "nearest_mfg_cluster_rank"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "available_not_screened",
+      "scale_denominator": null,
+      "source_column": "nearest_mfg_cluster_jobs"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "available_not_screened",
+      "scale_denominator": null,
+      "source_column": "nearest_mfg_cluster_businesses"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "available_not_screened",
+      "scale_denominator": null,
+      "source_column": "nearest_mfg_cluster_jobs_per_km2"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "available_not_screened",
+      "scale_denominator": null,
+      "source_column": "nearest_mfg_cluster_area_km2"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "available_not_screened",
+      "scale_denominator": null,
+      "source_column": "distance_to_mfg_cluster_boundary_m"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "available_not_screened",
+      "scale_denominator": null,
+      "source_column": "distance_to_mfg_cluster_centroid_m"
+    },
+    {
+      "eligible": true,
+      "model_column": "mfg_distance_nearest_cluster_km_scaled",
+      "role": "mfg_screen",
+      "scale_denominator": 0.5,
+      "source_column": "mfg_distance_nearest_cluster_km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "available_not_screened",
+      "scale_denominator": null,
+      "source_column": "mfg_distance_nearest_cluster_centroid_km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "available_not_screened",
+      "scale_denominator": null,
+      "source_column": "intersects_mfg_cluster"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "available_not_screened",
+      "scale_denominator": null,
+      "source_column": "within_500m_of_mfg_cluster"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "available_not_screened",
+      "scale_denominator": null,
+      "source_column": "within_1km_of_mfg_cluster"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "available_not_screened",
+      "scale_denominator": null,
+      "source_column": "within_2km_of_mfg_cluster"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "available_not_screened",
+      "scale_denominator": null,
+      "source_column": "mfg_cluster_gravity_inv_sq"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "available_not_screened",
+      "scale_denominator": null,
+      "source_column": "mfg_cluster_gravity_exp_2km"
+    },
+    {
+      "eligible": true,
+      "model_column": "log_mfg_cluster_gravity_inv_sq",
+      "role": "mfg_screen",
+      "scale_denominator": 1.0,
+      "source_column": "log_mfg_cluster_gravity_inv_sq"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "available_not_screened",
+      "scale_denominator": null,
+      "source_column": "log_mfg_cluster_gravity_exp_2km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "available_not_screened",
+      "scale_denominator": null,
+      "source_column": "mfg_clusters_within_500m"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "available_not_screened",
+      "scale_denominator": null,
+      "source_column": "mfg_jobs_within_500m"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "log_mfg_jobs_within_500m"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "available_not_screened",
+      "scale_denominator": null,
+      "source_column": "mfg_largest_cluster_jobs_within_500m"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "available_not_screened",
+      "scale_denominator": null,
+      "source_column": "mfg_clusters_within_1km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "available_not_screened",
+      "scale_denominator": null,
+      "source_column": "mfg_jobs_within_1km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "log_mfg_jobs_within_1km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "available_not_screened",
+      "scale_denominator": null,
+      "source_column": "mfg_largest_cluster_jobs_within_1km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "available_not_screened",
+      "scale_denominator": null,
+      "source_column": "mfg_clusters_within_2km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "available_not_screened",
+      "scale_denominator": null,
+      "source_column": "mfg_jobs_within_2km"
+    },
+    {
+      "eligible": true,
+      "model_column": "log_mfg_jobs_within_2km",
+      "role": "mfg_screen",
+      "scale_denominator": 1.0,
+      "source_column": "log_mfg_jobs_within_2km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "available_not_screened",
+      "scale_denominator": null,
+      "source_column": "mfg_largest_cluster_jobs_within_2km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "available_not_screened",
+      "scale_denominator": null,
+      "source_column": "mfg_clusters_within_5km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "available_not_screened",
+      "scale_denominator": null,
+      "source_column": "mfg_jobs_within_5km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "log_mfg_jobs_within_5km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "available_not_screened",
+      "scale_denominator": null,
+      "source_column": "mfg_largest_cluster_jobs_within_5km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "nearest_construction_cluster_id"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "nearest_construction_cluster_rank"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "nearest_construction_cluster_jobs"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "nearest_construction_cluster_businesses"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "nearest_construction_cluster_jobs_per_km2"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "nearest_construction_cluster_area_km2"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "distance_to_construction_cluster_boundary_m"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "distance_to_construction_cluster_centroid_m"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "construction_distance_nearest_cluster_km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "construction_distance_nearest_cluster_centroid_km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "intersects_construction_cluster"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "within_500m_of_construction_cluster"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "within_1km_of_construction_cluster"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "within_2km_of_construction_cluster"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "construction_cluster_gravity_inv_sq"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "construction_cluster_gravity_exp_2km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "log_construction_cluster_gravity_inv_sq"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "log_construction_cluster_gravity_exp_2km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "construction_clusters_within_500m"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "construction_jobs_within_500m"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "log_construction_jobs_within_500m"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "construction_largest_cluster_jobs_within_500m"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "construction_clusters_within_1km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "construction_jobs_within_1km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "log_construction_jobs_within_1km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "construction_largest_cluster_jobs_within_1km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "construction_clusters_within_2km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "construction_jobs_within_2km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "log_construction_jobs_within_2km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "construction_largest_cluster_jobs_within_2km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "construction_clusters_within_5km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "construction_jobs_within_5km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "log_construction_jobs_within_5km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "construction_largest_cluster_jobs_within_5km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "available_not_screened",
+      "scale_denominator": null,
+      "source_column": "nearest_logistics_cluster_id"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "available_not_screened",
+      "scale_denominator": null,
+      "source_column": "nearest_logistics_cluster_rank"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "available_not_screened",
+      "scale_denominator": null,
+      "source_column": "nearest_logistics_cluster_jobs"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "available_not_screened",
+      "scale_denominator": null,
+      "source_column": "nearest_logistics_cluster_businesses"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "available_not_screened",
+      "scale_denominator": null,
+      "source_column": "nearest_logistics_cluster_jobs_per_km2"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "available_not_screened",
+      "scale_denominator": null,
+      "source_column": "nearest_logistics_cluster_area_km2"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "available_not_screened",
+      "scale_denominator": null,
+      "source_column": "distance_to_logistics_cluster_boundary_m"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "available_not_screened",
+      "scale_denominator": null,
+      "source_column": "distance_to_logistics_cluster_centroid_m"
+    },
+    {
+      "eligible": true,
+      "model_column": "logistics_distance_nearest_cluster_km_scaled",
+      "role": "logistics_screen",
+      "scale_denominator": 1.0,
+      "source_column": "logistics_distance_nearest_cluster_km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "available_not_screened",
+      "scale_denominator": null,
+      "source_column": "logistics_distance_nearest_cluster_centroid_km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "available_not_screened",
+      "scale_denominator": null,
+      "source_column": "intersects_logistics_cluster"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "available_not_screened",
+      "scale_denominator": null,
+      "source_column": "within_500m_of_logistics_cluster"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "available_not_screened",
+      "scale_denominator": null,
+      "source_column": "within_1km_of_logistics_cluster"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "available_not_screened",
+      "scale_denominator": null,
+      "source_column": "within_2km_of_logistics_cluster"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "available_not_screened",
+      "scale_denominator": null,
+      "source_column": "logistics_cluster_gravity_inv_sq"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "available_not_screened",
+      "scale_denominator": null,
+      "source_column": "logistics_cluster_gravity_exp_2km"
+    },
+    {
+      "eligible": true,
+      "model_column": "log_logistics_cluster_gravity_inv_sq",
+      "role": "logistics_screen",
+      "scale_denominator": 1.0,
+      "source_column": "log_logistics_cluster_gravity_inv_sq"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "available_not_screened",
+      "scale_denominator": null,
+      "source_column": "log_logistics_cluster_gravity_exp_2km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "available_not_screened",
+      "scale_denominator": null,
+      "source_column": "logistics_clusters_within_500m"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "available_not_screened",
+      "scale_denominator": null,
+      "source_column": "logistics_jobs_within_500m"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "log_logistics_jobs_within_500m"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "available_not_screened",
+      "scale_denominator": null,
+      "source_column": "logistics_largest_cluster_jobs_within_500m"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "available_not_screened",
+      "scale_denominator": null,
+      "source_column": "logistics_clusters_within_1km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "available_not_screened",
+      "scale_denominator": null,
+      "source_column": "logistics_jobs_within_1km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "log_logistics_jobs_within_1km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "available_not_screened",
+      "scale_denominator": null,
+      "source_column": "logistics_largest_cluster_jobs_within_1km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "available_not_screened",
+      "scale_denominator": null,
+      "source_column": "logistics_clusters_within_2km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "available_not_screened",
+      "scale_denominator": null,
+      "source_column": "logistics_jobs_within_2km"
+    },
+    {
+      "eligible": true,
+      "model_column": "log_logistics_jobs_within_2km",
+      "role": "logistics_screen",
+      "scale_denominator": 1.0,
+      "source_column": "log_logistics_jobs_within_2km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "available_not_screened",
+      "scale_denominator": null,
+      "source_column": "logistics_largest_cluster_jobs_within_2km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "available_not_screened",
+      "scale_denominator": null,
+      "source_column": "logistics_clusters_within_5km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "available_not_screened",
+      "scale_denominator": null,
+      "source_column": "logistics_jobs_within_5km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "log_logistics_jobs_within_5km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "available_not_screened",
+      "scale_denominator": null,
+      "source_column": "logistics_largest_cluster_jobs_within_5km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "nearest_commerce_cluster_id"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "nearest_commerce_cluster_rank"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "nearest_commerce_cluster_jobs"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "nearest_commerce_cluster_businesses"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "nearest_commerce_cluster_jobs_per_km2"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "nearest_commerce_cluster_area_km2"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "distance_to_commerce_cluster_boundary_m"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "distance_to_commerce_cluster_centroid_m"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "commerce_distance_nearest_cluster_km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "commerce_distance_nearest_cluster_centroid_km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "intersects_commerce_cluster"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "within_500m_of_commerce_cluster"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "within_1km_of_commerce_cluster"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "within_2km_of_commerce_cluster"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "commerce_cluster_gravity_inv_sq"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "commerce_cluster_gravity_exp_2km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "log_commerce_cluster_gravity_inv_sq"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "log_commerce_cluster_gravity_exp_2km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "commerce_clusters_within_500m"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "commerce_jobs_within_500m"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "log_commerce_jobs_within_500m"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "commerce_largest_cluster_jobs_within_500m"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "commerce_clusters_within_1km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "commerce_jobs_within_1km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "log_commerce_jobs_within_1km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "commerce_largest_cluster_jobs_within_1km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "commerce_clusters_within_2km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "commerce_jobs_within_2km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "log_commerce_jobs_within_2km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "commerce_largest_cluster_jobs_within_2km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "commerce_clusters_within_5km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "commerce_jobs_within_5km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "log_commerce_jobs_within_5km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "commerce_largest_cluster_jobs_within_5km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "nearest_business_services_cluster_id"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "nearest_business_services_cluster_rank"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "nearest_business_services_cluster_jobs"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "nearest_business_services_cluster_businesses"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "nearest_business_services_cluster_jobs_per_km2"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "nearest_business_services_cluster_area_km2"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "distance_to_business_services_cluster_boundary_m"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "distance_to_business_services_cluster_centroid_m"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "business_services_distance_nearest_cluster_km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "business_services_distance_nearest_cluster_centroid_km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "intersects_business_services_cluster"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "within_500m_of_business_services_cluster"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "within_1km_of_business_services_cluster"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "within_2km_of_business_services_cluster"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "business_services_cluster_gravity_inv_sq"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "business_services_cluster_gravity_exp_2km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "log_business_services_cluster_gravity_inv_sq"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "log_business_services_cluster_gravity_exp_2km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "business_services_clusters_within_500m"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "business_services_jobs_within_500m"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "log_business_services_jobs_within_500m"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "business_services_largest_cluster_jobs_within_500m"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "business_services_clusters_within_1km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "business_services_jobs_within_1km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "log_business_services_jobs_within_1km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "business_services_largest_cluster_jobs_within_1km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "business_services_clusters_within_2km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "business_services_jobs_within_2km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "log_business_services_jobs_within_2km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "business_services_largest_cluster_jobs_within_2km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "business_services_clusters_within_5km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "business_services_jobs_within_5km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "log_business_services_jobs_within_5km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "business_services_largest_cluster_jobs_within_5km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "nearest_care_education_health_cluster_id"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "nearest_care_education_health_cluster_rank"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "nearest_care_education_health_cluster_jobs"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "nearest_care_education_health_cluster_businesses"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "nearest_care_education_health_cluster_jobs_per_km2"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "nearest_care_education_health_cluster_area_km2"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "distance_to_care_education_health_cluster_boundary_m"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "distance_to_care_education_health_cluster_centroid_m"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "care_education_health_distance_nearest_cluster_km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "care_education_health_distance_nearest_cluster_centroid_km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "intersects_care_education_health_cluster"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "within_500m_of_care_education_health_cluster"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "within_1km_of_care_education_health_cluster"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "within_2km_of_care_education_health_cluster"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "care_education_health_cluster_gravity_inv_sq"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "care_education_health_cluster_gravity_exp_2km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "log_care_education_health_cluster_gravity_inv_sq"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "log_care_education_health_cluster_gravity_exp_2km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "care_education_health_clusters_within_500m"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "care_education_health_jobs_within_500m"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "log_care_education_health_jobs_within_500m"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "care_education_health_largest_cluster_jobs_within_500m"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "care_education_health_clusters_within_1km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "care_education_health_jobs_within_1km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "log_care_education_health_jobs_within_1km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "care_education_health_largest_cluster_jobs_within_1km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "care_education_health_clusters_within_2km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "care_education_health_jobs_within_2km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "log_care_education_health_jobs_within_2km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "care_education_health_largest_cluster_jobs_within_2km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "care_education_health_clusters_within_5km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "care_education_health_jobs_within_5km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "log_care_education_health_jobs_within_5km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "care_education_health_largest_cluster_jobs_within_5km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "nearest_local_services_cluster_id"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "nearest_local_services_cluster_rank"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "nearest_local_services_cluster_jobs"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "nearest_local_services_cluster_businesses"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "nearest_local_services_cluster_jobs_per_km2"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "nearest_local_services_cluster_area_km2"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "distance_to_local_services_cluster_boundary_m"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "distance_to_local_services_cluster_centroid_m"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "local_services_distance_nearest_cluster_km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "local_services_distance_nearest_cluster_centroid_km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "intersects_local_services_cluster"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "within_500m_of_local_services_cluster"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "within_1km_of_local_services_cluster"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "within_2km_of_local_services_cluster"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "local_services_cluster_gravity_inv_sq"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "local_services_cluster_gravity_exp_2km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "log_local_services_cluster_gravity_inv_sq"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "log_local_services_cluster_gravity_exp_2km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "local_services_clusters_within_500m"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "local_services_jobs_within_500m"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "log_local_services_jobs_within_500m"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "local_services_largest_cluster_jobs_within_500m"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "local_services_clusters_within_1km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "local_services_jobs_within_1km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "log_local_services_jobs_within_1km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "local_services_largest_cluster_jobs_within_1km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "local_services_clusters_within_2km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "local_services_jobs_within_2km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "log_local_services_jobs_within_2km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "local_services_largest_cluster_jobs_within_2km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "local_services_clusters_within_5km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "local_services_jobs_within_5km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "log_local_services_jobs_within_5km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "local_services_largest_cluster_jobs_within_5km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "nearest_public_admin_cluster_id"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "nearest_public_admin_cluster_rank"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "nearest_public_admin_cluster_jobs"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "nearest_public_admin_cluster_businesses"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "nearest_public_admin_cluster_jobs_per_km2"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "nearest_public_admin_cluster_area_km2"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "distance_to_public_admin_cluster_boundary_m"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "distance_to_public_admin_cluster_centroid_m"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "public_admin_distance_nearest_cluster_km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "public_admin_distance_nearest_cluster_centroid_km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "intersects_public_admin_cluster"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "within_500m_of_public_admin_cluster"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "within_1km_of_public_admin_cluster"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "within_2km_of_public_admin_cluster"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "public_admin_cluster_gravity_inv_sq"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "public_admin_cluster_gravity_exp_2km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "log_public_admin_cluster_gravity_inv_sq"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "log_public_admin_cluster_gravity_exp_2km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "public_admin_clusters_within_500m"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "public_admin_jobs_within_500m"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "log_public_admin_jobs_within_500m"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "public_admin_largest_cluster_jobs_within_500m"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "public_admin_clusters_within_1km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "public_admin_jobs_within_1km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "log_public_admin_jobs_within_1km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "public_admin_largest_cluster_jobs_within_1km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "public_admin_clusters_within_2km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "public_admin_jobs_within_2km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "log_public_admin_jobs_within_2km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "public_admin_largest_cluster_jobs_within_2km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "public_admin_clusters_within_5km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "public_admin_jobs_within_5km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "log_public_admin_jobs_within_5km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "public_admin_largest_cluster_jobs_within_5km"
+    },
+    {
+      "eligible": false,
+      "model_column": null,
+      "role": "exclude",
+      "scale_denominator": null,
+      "source_column": "geometry"
+    },
+    {
+      "eligible": true,
+      "model_column": "travel_time_nearest_crossing_scaled",
+      "role": "control",
+      "scale_denominator": 200.0,
+      "source_column": "min(travel_time_crossing_west, travel_time_crossing_east)"
+    }
+  ],
+  "feature_support": {},
+  "gate_status": [
+    {
+      "evidence": "cold-start relative site utility",
+      "gate": "objective_contract",
+      "gate_id": "G00",
+      "status": "passed"
+    },
+    {
+      "evidence": "benchmark selected; no portable features to score",
+      "gate": "portable_feature_contract",
+      "gate_id": "G01",
+      "status": "not_evaluable"
+    },
+    {
+      "evidence": "8,137 matched transactions",
+      "gate": "trailing_choice_set",
+      "gate_id": "G02",
+      "status": "passed"
+    },
+    {
+      "evidence": "47 post-2020 launches",
+      "gate": "rolling_validation_contract",
+      "gate_id": "G03",
+      "status": "passed"
+    },
+    {
+      "evidence": "core_nonspatial",
+      "gate": "core_selection",
+      "gate_id": "G04",
+      "status": "passed"
+    },
+    {
+      "evidence": "no extension retained",
+      "gate": "extension_selection",
+      "gate_id": "G05",
+      "status": "passed"
+    },
+    {
+      "evidence": "portable rank stability is undefined for the benchmark",
+      "gate": "robustness_and_estimator_checks",
+      "gate_id": "G06",
+      "status": "not_evaluable"
+    },
+    {
+      "evidence": "mean delta=0.0000; 90% upper=0.0000",
+      "gate": "nested_internal_validation",
+      "gate_id": "G07",
+      "status": "failed"
+    },
+    {
+      "evidence": "failed research artifact",
+      "gate": "publication",
+      "gate_id": "G08",
+      "status": "failed"
+    }
+  ],
+  "job_groups": [
+    {
+      "group_id": "all_10",
+      "model_column": "jobs_group_all_10_2025_scaled",
+      "source_columns": [
+        "jobs_all_10_2025_scaled"
+      ]
+    },
+    {
+      "group_id": "industrial_10",
+      "model_column": "jobs_group_industrial_10_2025_scaled",
+      "source_columns": [
+        "jobs_manufacture_10_2025_scaled",
+        "jobs_logistics_10_2025_scaled",
+        "jobs_construction_10_2025_scaled"
+      ]
+    },
+    {
+      "group_id": "services_10",
+      "model_column": "jobs_group_services_10_2025_scaled",
+      "source_columns": [
+        "jobs_business_services_10_2025_scaled",
+        "jobs_care_education_health_10_2025_scaled",
+        "jobs_local_services_10_2025_scaled"
+      ]
+    },
+    {
+      "group_id": "commerce_10",
+      "model_column": "jobs_group_commerce_10_2025_scaled",
+      "source_columns": [
+        "jobs_commerce_10_2025_scaled"
+      ]
+    },
+    {
+      "group_id": "all_20",
+      "model_column": "jobs_group_all_20_2025_scaled",
+      "source_columns": [
+        "jobs_all_20_2025_scaled"
+      ]
+    },
+    {
+      "group_id": "industrial_20",
+      "model_column": "jobs_group_industrial_20_2025_scaled",
+      "source_columns": [
+        "jobs_manufacture_20_2025_scaled",
+        "jobs_logistics_20_2025_scaled",
+        "jobs_construction_20_2025_scaled"
+      ]
+    },
+    {
+      "group_id": "services_20",
+      "model_column": "jobs_group_services_20_2025_scaled",
+      "source_columns": [
+        "jobs_business_services_20_2025_scaled",
+        "jobs_care_education_health_20_2025_scaled",
+        "jobs_local_services_20_2025_scaled"
+      ]
+    },
+    {
+      "group_id": "commerce_20",
+      "model_column": "jobs_group_commerce_20_2025_scaled",
+      "source_columns": [
+        "jobs_commerce_20_2025_scaled"
+      ]
+    }
+  ],
+  "manifest_sha256": "fa8d28b3a2c0a641b626fc7b3bd8708488505b1cdc7956b23bc050bf3b0430ec",
+  "model_id": "model_v1",
+  "nested_validation": {
+    "bootstrap_upper_bound": 0.0,
+    "confidence_level": 0.9,
+    "developments": 23,
+    "mean_delta_loss": 0.0
+  },
+  "nuisance_features": [
+    "log_active_sales_12m",
+    "log_built_area_ha"
+  ],
+  "portable_features": [],
+  "reference_neighborhoods": [
+    {
+      "neighborhood": "angeles de puebla"
+    },
+    {
+      "neighborhood": "bonaterra residencial"
+    },
+    {
+      "neighborhood": "bosques del sol"
+    },
+    {
+      "neighborhood": "bugambilias"
+    },
+    {
+      "neighborhood": "camino del sur"
+    },
+    {
+      "neighborhood": "camino viejo"
+    },
+    {
+      "neighborhood": "cerrada santo domingo"
+    },
+    {
+      "neighborhood": "condominio villanova"
+    },
+    {
+      "neighborhood": "coral maya"
+    },
+    {
+      "neighborhood": "desarrollo habitacional residencial natura"
+    },
+    {
+      "neighborhood": "ejido orizaba"
+    },
+    {
+      "neighborhood": "el campanario"
+    },
+    {
+      "neighborhood": "foresta residencial"
+    },
+    {
+      "neighborhood": "gran hacienda"
+    },
+    {
+      "neighborhood": "hacienda de castilla"
+    },
+    {
+      "neighborhood": "hacienda de las torres"
+    },
+    {
+      "neighborhood": "hacienda del bosque"
+    },
+    {
+      "neighborhood": "hacienda del rio"
+    },
+    {
+      "neighborhood": "hacienda del sol"
+    },
+    {
+      "neighborhood": "hacienda dorada"
+    },
+    {
+      "neighborhood": "hacienda real"
+    },
+    {
+      "neighborhood": "huertas del colorado"
+    },
+    {
+      "neighborhood": "jardines de la arboleda"
+    },
+    {
+      "neighborhood": "jardines del lago"
+    },
+    {
+      "neighborhood": "juventud deportiva 2000"
+    },
+    {
+      "neighborhood": "la condesa seccion atares"
+    },
+    {
+      "neighborhood": "la condesa seccion baena"
+    },
+    {
+      "neighborhood": "la condesa seccion baviera"
+    },
+    {
+      "neighborhood": "la condesa seccion benavente"
+    },
+    {
+      "neighborhood": "la condesa seccion fontalba"
+    },
+    {
+      "neighborhood": "la condesa seccion galvez"
+    },
+    {
+      "neighborhood": "la condesa seccion gante"
+    },
+    {
+      "neighborhood": "la condesa seccion gerona"
+    },
+    {
+      "neighborhood": "la condesa seccion ibea"
+    },
+    {
+      "neighborhood": "la condesa seccion leganes"
+    },
+    {
+      "neighborhood": "la condesa seccion mayorga"
+    },
+    {
+      "neighborhood": "la condesa seccion oleaga"
+    },
+    {
+      "neighborhood": "la condesa seccion oliveto"
+    },
+    {
+      "neighborhood": "la condesa seccion velayos"
+    },
+    {
+      "neighborhood": "la condesa seccion villar"
+    },
+    {
+      "neighborhood": "lago de xochimilco"
+    },
+    {
+      "neighborhood": "las garzas"
+    },
+    {
+      "neighborhood": "las misiones"
+    },
+    {
+      "neighborhood": "los encinos"
+    },
+    {
+      "neighborhood": "los prados residencial"
+    },
+    {
+      "neighborhood": "mayakhan residencial"
+    },
+    {
+      "neighborhood": "mayos"
+    },
+    {
+      "neighborhood": "mision de puebla"
+    },
+    {
+      "neighborhood": "mision del angel"
+    },
+    {
+      "neighborhood": "mision santo domingo ampliacion"
+    },
+    {
+      "neighborhood": "mision virreyes"
+    },
+    {
+      "neighborhood": "nacionalista"
+    },
+    {
+      "neighborhood": "pacifica residencial"
+    },
+    {
+      "neighborhood": "parajes de puebla"
+    },
+    {
+      "neighborhood": "parajes de puebla segunda seccion"
+    },
+    {
+      "neighborhood": "paseos de xochimilco"
+    },
+    {
+      "neighborhood": "quinta granada"
+    },
+    {
+      "neighborhood": "residencial barcelona segunda seccion"
+    },
+    {
+      "neighborhood": "residencial barcelona tercera seccion"
+    },
+    {
+      "neighborhood": "residencial gran venecia"
+    },
+    {
+      "neighborhood": "residencial palermo"
+    },
+    {
+      "neighborhood": "residencial santa barbara"
+    },
+    {
+      "neighborhood": "residencial sevilla segunda seccion"
+    },
+    {
+      "neighborhood": "rincones de puebla"
+    },
+    {
+      "neighborhood": "santa veronica"
+    },
+    {
+      "neighborhood": "segovia residencial"
+    },
+    {
+      "neighborhood": "sol de puebla"
+    },
+    {
+      "neighborhood": "terrazas del sol"
+    },
+    {
+      "neighborhood": "terrazas del valle"
+    },
+    {
+      "neighborhood": "valle de las misiones"
+    },
+    {
+      "neighborhood": "valle de los angeles"
+    },
+    {
+      "neighborhood": "valle de puebla cuarta seccion"
+    },
+    {
+      "neighborhood": "valle de puebla octava seccion"
+    },
+    {
+      "neighborhood": "valle de puebla quinta seccion"
+    },
+    {
+      "neighborhood": "valle de puebla segunda seccion"
+    },
+    {
+      "neighborhood": "valle de puebla septima seccion"
+    },
+    {
+      "neighborhood": "valle de puebla sexta seccion"
+    },
+    {
+      "neighborhood": "valle de puebla tercera seccion"
+    },
+    {
+      "neighborhood": "valle del colorado"
+    },
+    {
+      "neighborhood": "valle del progreso"
+    },
+    {
+      "neighborhood": "valle dorado"
+    },
+    {
+      "neighborhood": "valle oriente"
+    },
+    {
+      "neighborhood": "victoria residencial"
+    },
+    {
+      "neighborhood": "victoria residencial segunda seccion"
+    },
+    {
+      "neighborhood": "villa de alarcon segunda etapa"
+    },
+    {
+      "neighborhood": "villa del campo"
+    },
+    {
+      "neighborhood": "villa del cedro residencial"
+    },
+    {
+      "neighborhood": "villa del roble"
+    },
+    {
+      "neighborhood": "villa las lomas"
+    },
+    {
+      "neighborhood": "villa lomas altas tercera etapa"
+    },
+    {
+      "neighborhood": "villa toledo"
+    },
+    {
+      "neighborhood": "villanova"
+    },
+    {
+      "neighborhood": "villas de la republica"
+    },
+    {
+      "neighborhood": "vista del llano"
+    },
+    {
+      "neighborhood": "vista del valle"
+    }
+  ],
+  "reference_profile": {},
+  "robust_covariance": {
+    "feature_order": [
+      "log_active_sales_12m",
+      "log_built_area_ha"
+    ],
+    "matrix": [
+      [
+        3.937215933696153e-05,
+        4.077719259376056e-05
+      ],
+      [
+        4.077719259376056e-05,
+        0.0002634979689666297
+      ]
+    ]
+  },
+  "schema_version": 1,
+  "selected_core_id": "core_nonspatial",
+  "selected_spec_id": "supply_benchmark",
+  "spatial_support_wkt": "POLYGON ((1240258.1176411808 2334711.950588717, 1226608.3628980855 2337284.286702652, 1217756.1825937782 2340945.808166842, 1219398.3264430147 2345048.9308796646, 1219900.9627526086 2346101.7914303984, 1222294.735594044 2348180.956845702, 1235235.6429858136 2348530.225720899, 1237768.935076745 2345847.518780349, 1241503.967612338 2339779.769934784, 1241772.2418336268 2339214.205697917, 1240963.352385314 2336123.4141381024, 1240654.6671019867 2335444.0336713796, 1240258.1176411808 2334711.950588717))",
+  "status": "failed",
+  "training_crs": "EPSG:6372",
+  "validation_label": "nested rolling launch validation; no untouched cohort"
+}
