@@ -80,7 +80,10 @@ typeCheckingMode = "standard"
 ignore = ["**/*.ipynb"]
 
 [dependency-groups]
-dev = ["pre-commit>=4.5.1"]
+dev = [
+    "dvc[azure]>=3.67.1",
+    "pre-commit>=4.5.1",
+]
 
 [build-system]
 requires = ["hatchling>=1.27.0"]
