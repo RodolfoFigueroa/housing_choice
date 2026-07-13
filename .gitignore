@@ -225,7 +225,7 @@ params/
 .vscode/
 
 # Dagster
-dagster/
+dagster/*
 !dagster/dagster.yaml
 
 # DVC
