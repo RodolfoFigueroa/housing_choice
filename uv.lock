@@ -455,7 +455,7 @@ wheels = [
 [[package]]
 name = "cfc-dagster-utils"
 version = "0.3.0"
-source = { git = "https://github.com/RodolfoFigueroa/dagster_components#0b71646b17f524a4b8d37035a7f5add626ec6859" }
+source = { git = "https://github.com/RodolfoFigueroa/cfc-dagster-utils#0b71646b17f524a4b8d37035a7f5add626ec6859" }
 dependencies = [
     { name = "geopandas" },
     { name = "pandas" },
@@ -1883,7 +1883,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "biogeme", specifier = ">=3.3.2" },
-    { name = "cfc-dagster-utils", git = "https://github.com/RodolfoFigueroa/dagster_components" },
+    { name = "cfc-dagster-utils", git = "https://github.com/RodolfoFigueroa/cfc-dagster-utils" },
     { name = "contextily", specifier = ">=1.7.0" },
     { name = "cython", specifier = ">=3.2.4" },
     { name = "cythonbiogeme", specifier = ">=1.0.4" },

@@ -123,7 +123,7 @@ def neighborhoods_clean(
 ) -> gpd.GeoDataFrame:
     neighborhoods_raw = (
         gpd.read_file(
-            Path(path_resource.in_path) / "lim_cols_cp",
+            Path(path_resource.in_path) / "lim_cols_cp.zip",
             columns=["COLONIAS", "Col_Secc", "ACCESO", "geometry"],
         )
         .dropna(subset=["COLONIAS"])

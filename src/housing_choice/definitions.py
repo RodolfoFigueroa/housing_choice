@@ -1,6 +1,8 @@
 from pathlib import Path
 
-from dagster_components.managers import DataFrameFileManager, GeoDataFrameFileManager
+from cfc_dagster_utils.managers.dataframe import DataFrameFileManager
+from cfc_dagster_utils.managers.geodataframe import GeoDataFrameFileManager
+from cfc_dagster_utils.resources import PostgresResource
 
 import dagster as dg
 from housing_choice.defs.resources import PathResource
@@ -25,6 +27,13 @@ def definitions() -> dg.Definitions:
             ),
             "geodataframe_manager": GeoDataFrameFileManager(
                 path_resource=path_resource, extension=".geoparquet"
+            ),
+            "postgres_resource": PostgresResource(
+                host=dg.EnvVar("POSTGRES_HOST"),
+                port=dg.EnvVar("POSTGRES_PORT"),
+                user=dg.EnvVar("POSTGRES_USER"),
+                password=dg.EnvVar("POSTGRES_PASSWORD"),
+                db=dg.EnvVar("POSTGRES_DB"),
             ),
         }
     )

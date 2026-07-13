@@ -92,4 +92,4 @@ packages = ["src/housing_choice"]
 [tool.uv.sources]
 lyra-api = { git = "https://github.com/RodolfoFigueroa/lyra", subdirectory = "packages/lyra_api", branch = "dev" }
 lyra-sdk = { git = "https://github.com/RodolfoFigueroa/lyra", subdirectory = "packages/lyra_sdk", branch = "dev" }
-cfc-dagster-utils = { git = "https://github.com/RodolfoFigueroa/dagster_components" }
+cfc-dagster-utils = { git = "https://github.com/RodolfoFigueroa/cfc-dagster-utils" }
