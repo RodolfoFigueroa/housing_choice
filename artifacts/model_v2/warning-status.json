@@ -1,0 +1,32 @@
+[
+  {
+    "evidence": "mean model-minus-benchmark loss=-0.0554",
+    "triggered": false,
+    "warning": "holdout_benchmark",
+    "warning_id": "W01"
+  },
+  {
+    "evidence": "all selected employment coefficients are zero",
+    "triggered": true,
+    "warning": "employment_block_at_boundary",
+    "warning_id": "W02"
+  },
+  {
+    "evidence": "desirability_services, desirability_city_center, desirability_nearest_crossing, access_is_restricted, desirability_jobs_all_20",
+    "triggered": true,
+    "warning": "unconstrained_sign_conflict",
+    "warning_id": "W03"
+  },
+  {
+    "evidence": "desirability_services, desirability_city_center, desirability_nearest_crossing, desirability_jobs_all_20",
+    "triggered": true,
+    "warning": "bootstrap_boundary_instability",
+    "warning_id": "W04"
+  },
+  {
+    "evidence": "median Spearman correlation=0.997",
+    "triggered": false,
+    "warning": "availability_window_rank_sensitivity",
+    "warning_id": "W05"
+  }
+]

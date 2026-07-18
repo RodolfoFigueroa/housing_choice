@@ -1,0 +1,2 @@
+episodes,mean_delta_loss,confidence_level,ci_lower,ci_upper,probability_better_than_benchmark
+18,-0.055437496101028966,0.9,-0.08317183349340543,-0.02504909333822881,0.9976

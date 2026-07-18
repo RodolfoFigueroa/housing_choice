@@ -1,0 +1,57 @@
+{
+  "configuration": {
+    "bytes": 2516,
+    "path": "/home/lain/Documents/housing_choice/config/model_v2.toml",
+    "sha256": "d699dff8c47b53dc6359712953a20dfb94077cff1b461972e15dcf9b49eb6dab"
+  },
+  "data": {
+    "neighborhood_features": {
+      "bytes": 315392,
+      "path": "/home/lain/Documents/housing_choice/data/generated/col_final.gpkg",
+      "sha256": "99095528c7ba1e3d74f0b86ef4d715640ccbb40fff3ab0f1c0fc7787a1a9b5ea"
+    },
+    "transactions": {
+      "bytes": 116511,
+      "path": "/home/lain/Documents/housing_choice/data/generated/transactions_final.parquet",
+      "sha256": "e82537760ce8165de5e285ea8852f7b4e5fbe7d27561673281575fd69bb883d3"
+    }
+  },
+  "environment": {
+    "biogeme": "3.3.2",
+    "geopandas": "1.1.4",
+    "marimo": "0.23.14",
+    "matplotlib": "3.11.0",
+    "numpy": "2.4.6",
+    "pandas": "2.3.3",
+    "scipy": "1.18.0"
+  },
+  "model_id": "model_v2",
+  "schema_version": 2,
+  "sources": [
+    {
+      "bytes": 39535,
+      "path": "/home/lain/Documents/housing_choice/src/housing_choice/modeling/v2_analysis.py",
+      "sha256": "836922ce0c27d8922cae22ba7075c8254f800965e8fd84ecff3e9251f38453a2"
+    },
+    {
+      "bytes": 10616,
+      "path": "/home/lain/Documents/housing_choice/src/housing_choice/modeling/v2_config.py",
+      "sha256": "c5be04b2d43d9779d25a6a3fc4da1a738b64f90cb6db7f1b424453461fc25f47"
+    },
+    {
+      "bytes": 40730,
+      "path": "/home/lain/Documents/housing_choice/src/housing_choice/modeling/v2_pipeline.py",
+      "sha256": "14cbdc0045a06f19beba865e6b34a8d3435b01efa46b3c76fdcf6fd1b9002366"
+    },
+    {
+      "bytes": 6208,
+      "path": "/home/lain/Documents/housing_choice/src/housing_choice/modeling/v2_reference.py",
+      "sha256": "a5bf68dbe09e78c659b108ef24bef2b2eb99e5a0f88b1062bddba9a7841ab1c9"
+    },
+    {
+      "bytes": 17327,
+      "path": "/home/lain/Documents/housing_choice/src/housing_choice/modeling/v2_scoring.py",
+      "sha256": "c7636a2db176049a1ffae7c8200ad6ee33f486db974a81e7a132176ed6cd1d21"
+    }
+  ]
+}

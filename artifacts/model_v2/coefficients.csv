@@ -1,0 +1,11 @@
+feature,coefficient,unconstrained_coefficient,component,at_boundary,family,description,bootstrap_mean,bootstrap_sd,boundary_frequency,ci_lower,ci_upper
+desirability_services,0.0,-0.06814058929433722,interpretable,True,services,accessibility to urban services; higher is better,0.0,0.0,1.0,0.0,0.0
+desirability_city_center,0.0,-1.7531238357409151,interpretable,True,city_center_access,negative city-center travel time; higher is better,0.0,0.0,1.0,0.0,0.0
+desirability_nearest_crossing,0.0,-0.2900980221048903,interpretable,True,crossing_access,negative nearest-crossing travel time; higher is better,0.0,0.0,1.0,0.0,0.0
+access_is_restricted,0.15448071873139071,-0.3411978010500096,interpretable,False,controlled_access_security,"restricted or controlled access, encoded 0/1",0.15504168590704248,0.03624955271481931,0.0,0.09593858921196731,0.21570002621655018
+desirability_jobs_all_20,0.0,-0.8261094166435023,interpretable,True,job_accessibility,all jobs within 20 minutes,0.0,0.0,1.0,0.0,0.0
+spatial_centroid_east,2.8790896458250583,0.5392745874149658,spatial,False,spatial_adjustment,east coordinate,2.8806863362272774,0.03952712235383759,0.0,2.8123028008855684,2.9418892806918224
+spatial_centroid_north,-0.3888673395733523,0.7517936237245731,spatial,False,spatial_adjustment,north coordinate,-0.38957648146744334,0.025331372969875848,1.0,-0.4364141431208853,-0.34922960876214976
+spatial_centroid_east_sq,2.2909843799674903,0.6129144360182547,spatial,False,spatial_adjustment,squared east coordinate,2.2927515845424384,0.029402310643950477,0.0,2.243801202635549,2.341430526099402
+spatial_centroid_north_sq,0.18696891501517893,0.10364068519976641,spatial,False,spatial_adjustment,squared north coordinate,0.18745751498942417,0.02174719742490162,0.0,0.15015651061434762,0.22308084080283783
+spatial_centroid_east_x_north,0.6128059628282558,0.7538863981079177,spatial,False,spatial_adjustment,east-by-north interaction,0.6148023615001564,0.04963077648439806,0.0,0.5391402646421574,0.6989282397189491

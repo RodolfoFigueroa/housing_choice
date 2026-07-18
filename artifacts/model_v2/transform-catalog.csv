@@ -1,0 +1,32 @@
+model_column,prepared_source_column,family,component,direction_multiplier,mean,standard_deviation,standardize,description
+desirability_services,accessibility_services_scaled,services,interpretable,1.0,3.940417445111428,2.033079744735942,True,accessibility to urban services; higher is better
+desirability_city_center,travel_time_city_center_scaled,city_center_access,interpretable,-1.0,-3.663034473416944,1.3030978282492565,True,negative city-center travel time; higher is better
+desirability_nearest_crossing,travel_time_nearest_crossing_scaled,crossing_access,interpretable,-1.0,-3.108999540152389,1.0107576065174795,True,negative nearest-crossing travel time; higher is better
+access_is_restricted,access_is_restricted,controlled_access_security,interpretable,1.0,0.0,1.0,False,"restricted or controlled access, encoded 0/1"
+desirability_jobs_all_10,jobs_all_10_2025_scaled,job_accessibility,interpretable,1.0,4.426866336022124,2.3929858531585424,True,all jobs within 10 minutes
+desirability_jobs_manufacture_10,jobs_manufacture_10_2025_scaled,job_accessibility,interpretable,1.0,4.468524644643114,2.3712621381156307,True,manufacture jobs within 10 minutes
+desirability_jobs_construction_10,jobs_construction_10_2025_scaled,job_accessibility,interpretable,1.0,3.57755792352182,2.5908026058041553,True,construction jobs within 10 minutes
+desirability_jobs_logistics_10,jobs_logistics_10_2025_scaled,job_accessibility,interpretable,1.0,3.0455565364971133,1.8012316452475,True,logistics jobs within 10 minutes
+desirability_jobs_commerce_10,jobs_commerce_10_2025_scaled,job_accessibility,interpretable,1.0,4.303446320212216,2.087268899698145,True,commerce jobs within 10 minutes
+desirability_jobs_business_services_10,jobs_business_services_10_2025_scaled,job_accessibility,interpretable,1.0,3.388512883896066,2.3338996823673153,True,business services jobs within 10 minutes
+desirability_jobs_care_education_health_10,jobs_care_education_health_10_2025_scaled,job_accessibility,interpretable,1.0,2.3248736038821995,1.4470055107917161,True,care education health jobs within 10 minutes
+desirability_jobs_local_services_10,jobs_local_services_10_2025_scaled,job_accessibility,interpretable,1.0,3.0489126342457946,1.7325719781822093,True,local services jobs within 10 minutes
+desirability_jobs_all_20,jobs_all_20_2025_scaled,job_accessibility,interpretable,1.0,4.018329980633394,0.526883032152154,True,all jobs within 20 minutes
+desirability_jobs_manufacture_20,jobs_manufacture_20_2025_scaled,job_accessibility,interpretable,1.0,4.754812653744794,0.6222141750631751,True,manufacture jobs within 20 minutes
+desirability_jobs_construction_20,jobs_construction_20_2025_scaled,job_accessibility,interpretable,1.0,4.277474006578314,0.6258723346033306,True,construction jobs within 20 minutes
+desirability_jobs_logistics_20,jobs_logistics_20_2025_scaled,job_accessibility,interpretable,1.0,3.516813801185585,0.4776937741565139,True,logistics jobs within 20 minutes
+desirability_jobs_commerce_20,jobs_commerce_20_2025_scaled,job_accessibility,interpretable,1.0,4.857211940695879,0.6297907954034645,True,commerce jobs within 20 minutes
+desirability_jobs_business_services_20,jobs_business_services_20_2025_scaled,job_accessibility,interpretable,1.0,3.1681526739880783,0.4545674160898933,True,business services jobs within 20 minutes
+desirability_jobs_care_education_health_20,jobs_care_education_health_20_2025_scaled,job_accessibility,interpretable,1.0,5.526920690126903,0.8054535433950046,True,care education health jobs within 20 minutes
+desirability_jobs_local_services_20,jobs_local_services_20_2025_scaled,job_accessibility,interpretable,1.0,3.492874903794872,0.4871301685165404,True,local services jobs within 20 minutes
+desirability_mfg_cluster_proximity,mfg_distance_nearest_cluster_km_scaled,manufacturing_cluster,interpretable,-1.0,-3.5709244948461842,2.7772824333342045,True,negative distance to nearest manufacturing cluster
+desirability_logistics_cluster_proximity,logistics_distance_nearest_cluster_km_scaled,logistics_cluster,interpretable,-1.0,-5.273877468673711,2.7286456856704318,True,negative distance to nearest logistics cluster
+desirability_mfg_jobs_within_2km,log_mfg_jobs_within_2km,manufacturing_cluster,interpretable,1.0,5.209758917311375,4.240607400145998,True,log manufacturing-cluster jobs within 2 km
+desirability_logistics_jobs_within_2km,log_logistics_jobs_within_2km,logistics_cluster,interpretable,1.0,0.8239921210172864,2.279532428695178,True,log logistics-cluster jobs within 2 km
+desirability_mfg_cluster_gravity,log_mfg_cluster_gravity_inv_sq,manufacturing_cluster,interpretable,1.0,8.151572580799323,1.2799065390788789,True,inverse-square manufacturing-cluster gravity
+desirability_logistics_cluster_gravity,log_logistics_cluster_gravity_inv_sq,logistics_cluster,interpretable,1.0,4.366680378771537,1.0035898926342024,True,inverse-square logistics-cluster gravity
+spatial_centroid_east,centroid_east_km,spatial_adjustment,spatial,1.0,-2.6770204713916916,6.592504534926313,True,east coordinate
+spatial_centroid_north,centroid_north_km,spatial_adjustment,spatial,1.0,0.1887580280868386,3.1607069213413106,True,north coordinate
+spatial_centroid_east_sq,centroid_east_km_sq,spatial_adjustment,spatial,1.0,50.627554647274195,70.71103993436769,True,squared east coordinate
+spatial_centroid_north_sq,centroid_north_km_sq,spatial_adjustment,spatial,1.0,10.0256978357821,12.964527129791763,True,squared north coordinate
+spatial_centroid_east_x_north,centroid_east_x_north_km2,spatial_adjustment,spatial,1.0,-10.587923556078634,23.9039470494836,True,east-by-north interaction

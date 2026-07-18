@@ -1,0 +1,2 @@
+spec_id,check_completed,max_abs_analytical_gradient,max_abs_gradient_error,max_abs_hessian_error,error
+job__total_20,True,1198.3534035123787,0.00037616862869072065,0.0006672026629530592,

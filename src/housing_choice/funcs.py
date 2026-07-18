@@ -113,8 +113,8 @@ def calculate_accessibility_services(
                 "all": {
                     "network_type": network_type,
                     "attraction_edge_weights": attraction_edge_weights,
-                    "attraction_max_weight": attraction_max_weight,
                     "accessibility_edge_weights": accessibility_edge_weights,
+                    "attraction_max_weight": attraction_max_weight,
                     "accessibility_max_weight": accessibility_max_weight,
                 },
             },

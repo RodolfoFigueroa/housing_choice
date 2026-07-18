@@ -1,0 +1,93 @@
+[model]
+model_id = "model_v2"
+modeling_year_min = 2020
+modeling_year_max = 2025
+training_crs = "EPSG:6372"
+missing_value_sentinel = 99999
+seed = 20260712
+
+[choice_set]
+window_days = 365
+sensitivity_window_days = [180, 730]
+min_available_alternatives = 2
+
+[validation]
+tuning_years = [2021, 2022]
+selection_years = [2023, 2024]
+entry_followup_days = 365
+entry_intercept_lower_bound = -12.0
+entry_intercept_upper_bound = 4.0
+minimum_selection_episodes = 15
+loss_tie_tolerance = 0.001
+confidence_level = 0.90
+episode_bootstrap_resamples = 5000
+coefficient_bootstrap_resamples = 500
+
+[features]
+interpretable_core = [
+  "desirability_services",
+  "desirability_city_center",
+  "desirability_nearest_crossing",
+  "access_is_restricted",
+]
+spatial_controls = [
+  "spatial_centroid_east",
+  "spatial_centroid_north",
+  "spatial_centroid_east_sq",
+  "spatial_centroid_north_sq",
+  "spatial_centroid_east_x_north",
+]
+
+[features.job_representations]
+total_10 = ["desirability_jobs_all_10"]
+total_20 = ["desirability_jobs_all_20"]
+sectors_10 = [
+  "desirability_jobs_manufacture_10",
+  "desirability_jobs_construction_10",
+  "desirability_jobs_logistics_10",
+  "desirability_jobs_commerce_10",
+  "desirability_jobs_business_services_10",
+  "desirability_jobs_care_education_health_10",
+  "desirability_jobs_local_services_10",
+]
+sectors_20 = [
+  "desirability_jobs_manufacture_20",
+  "desirability_jobs_construction_20",
+  "desirability_jobs_logistics_20",
+  "desirability_jobs_commerce_20",
+  "desirability_jobs_business_services_20",
+  "desirability_jobs_care_education_health_20",
+  "desirability_jobs_local_services_20",
+]
+
+[features.cluster_representations]
+nearest_proximity = [
+  "desirability_mfg_cluster_proximity",
+  "desirability_logistics_cluster_proximity",
+]
+jobs_within_2km = [
+  "desirability_mfg_jobs_within_2km",
+  "desirability_logistics_jobs_within_2km",
+]
+gravity = [
+  "desirability_mfg_cluster_gravity",
+  "desirability_logistics_cluster_gravity",
+]
+
+[estimation]
+ridge_grid = [0.0, 0.01, 0.1, 1.0, 10.0]
+fast_max_iterations = 1000
+fast_function_tolerance = 1e-10
+fast_gradient_tolerance = 1e-7
+coefficient_boundary_tolerance = 1e-8
+coefficient_absolute_tolerance = 2e-4
+log_likelihood_absolute_tolerance = 1e-3
+derivative_gradient_absolute_tolerance = 1e-3
+derivative_hessian_absolute_tolerance = 1e-3
+minimum_rank_correlation = 0.80
+use_jit = false
+
+[outputs]
+artifact_directory = "artifacts/model_v2"
+documentation_directory = "docs/model-v2/generated"
+figure_directory = "artifacts/model_v2/figures"

@@ -64,17 +64,31 @@ from housing_choice.modeling.v1_scoring import (
     load_model_v1,
     score_candidate_developments,
 )
+from housing_choice.modeling.v2_config import ModelV2Config, load_model_v2_config
+from housing_choice.modeling.v2_pipeline import ModelV2Run, run_model_v2
+from housing_choice.modeling.v2_scoring import (
+    CandidateScoreResultV2,
+    ModelV2Artifact,
+    ModelV2ScoringError,
+    load_model_v2,
+    score_candidate_developments_v2,
+)
 
 __all__ = [
     "DEFAULT_BASELINE_STATIC_COLS",
     "DEFAULT_SUPPLY_FEATURE",
     "ActiveChoiceSet",
     "CandidateScoreResult",
+    "CandidateScoreResultV2",
     "JobGroupSpec",
     "ModelV1Artifact",
     "ModelV1Config",
     "ModelV1Run",
     "ModelV1ScoringError",
+    "ModelV2Artifact",
+    "ModelV2Config",
+    "ModelV2Run",
+    "ModelV2ScoringError",
     "StructuralBaselineInputs",
     "add_centroid_grid_features",
     "add_centroid_quadratic_features",
@@ -99,6 +113,8 @@ __all__ = [
     "fit_fast_mnl_screen",
     "load_model_v1",
     "load_model_v1_config",
+    "load_model_v2",
+    "load_model_v2_config",
     "nice_scale_denominator",
     "predict_availability_choice_shares",
     "predict_choice_shares",
@@ -107,8 +123,10 @@ __all__ = [
     "prepare_transactions",
     "run_derivative_check",
     "run_model_v1",
+    "run_model_v2",
     "safe_identifier",
     "score_candidate_developments",
+    "score_candidate_developments_v2",
     "summarize_availability_by_transaction",
     "validate_availability_choice_dataframe",
     "validate_choice_dataframe",

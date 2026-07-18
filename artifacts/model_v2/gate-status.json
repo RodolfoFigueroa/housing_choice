@@ -1,0 +1,44 @@
+[
+  {
+    "evidence": "static interpretable utility plus a separately reported spatial adjustment",
+    "gate": "forecasting_estimand",
+    "gate_id": "G00",
+    "severity": "hard",
+    "status": "passed"
+  },
+  {
+    "evidence": "19 eligible specs; 31 frozen transforms",
+    "gate": "feature_contract",
+    "gate_id": "G01",
+    "severity": "hard",
+    "status": "passed"
+  },
+  {
+    "evidence": "window_direction_is_trailing=True; same_day_sales_excluded=True; chosen_alternative_available=True; at_least_two_alternatives=True",
+    "gate": "choice_set_no_lookahead",
+    "gate_id": "G02",
+    "severity": "hard",
+    "status": "passed"
+  },
+  {
+    "evidence": "converged=True; max projected gradient=3.41e-06",
+    "gate": "constrained_estimation",
+    "gate_id": "G03",
+    "severity": "hard",
+    "status": "passed"
+  },
+  {
+    "evidence": "max estimator difference=1.14e-05; gradient error=0.000376; hessian error=0.000667",
+    "gate": "reference_estimator_and_derivatives",
+    "gate_id": "G04",
+    "severity": "hard",
+    "status": "passed"
+  },
+  {
+    "evidence": "1 interpretable coefficients above boundary tolerance",
+    "gate": "nondegenerate_interpretable_utility",
+    "gate_id": "G05",
+    "severity": "hard",
+    "status": "passed"
+  }
+]
